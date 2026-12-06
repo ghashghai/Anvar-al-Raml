@@ -816,7 +816,8 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var conf=jam?"قطعی (میزان جماعت)":agreeF===true?"محکم":agreeF===false?"با احتیاط":"متوسط";
     if(!jam&&dc.c==="n"&&conf==="محکم"&&(fk==="y"||fk==="b"))conf="با احتیاط (روز نحس)";
     var ease=(fk==="y"||fk==="b")?(SAD9[na1]?" · با آسانی":" · با دشواری"):"";
-    var head='<div class="note" style="border:2px solid '+SC[fk]+'"><h3 style="margin:0;font-size:22px;color:'+SC[fk]+'">'+SIMP[fk]+'</h3><p style="margin:6px 0 0;font-size:13px">'+conf+ease+' — '+why+'</p>'+(dc.l?'<p class="daychip c-'+dc.c+'">روز '+dc.nm+' · طالع '+esc(dc.f)+' ← '+dc.l+'</p>':'')+((!(TH&&TH.dir)&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0)?'<p class="silent-note" style="margin:8px 0 0;font-size:12.5px;line-height:1.9;border-top:1px dashed #8886;padding-top:6px"><b>نکته:</b> در هشت حکم کتاب از این نیت سخنی نیامده. در رمل همین سکوت خودش حکم است: نیت این پرسش درست نبوده. نیت خود را تغییر بده و از جای دیگری جویا شو. جواب بالا را قاضی داده است.</p>':'')+'</div>';
+    var SIL=(!(TH&&TH.dir)&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0),HC=SIL?'var(--wait)':SC[fk],HT=SIL?'از جای دیگری نیت کن':SIMP[fk];
+    var head='<div class="note" style="border:2px solid '+HC+'"><h3 style="margin:0;font-size:22px;color:'+HC+'">'+HT+'</h3><p style="margin:6px 0 0;font-size:13px">'+(SIL?'نیت تو مشکل دارد؛ در هشت حکم کتاب از این نیت سخنی نیامده. جواب قاضی (برای وارسی): '+SIMP[fk]:conf+ease+' — '+why)+'</p>'+(dc.l?'<p class="daychip c-'+dc.c+'">روز '+dc.nm+' · طالع '+esc(dc.f)+' ← '+dc.l+'</p>':'')+((!(TH&&TH.dir)&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0)?'<p class="silent-note" style="margin:8px 0 0;font-size:12.5px;line-height:1.9;border-top:1px dashed #8886;padding-top:6px"><b>نکته:</b> در هشت حکم کتاب از این نیت سخنی نیامده. در رمل همین سکوت خودش حکم است: نیت این پرسش درست نبوده. نیت خود را تغییر بده و از جای دیگری جویا شو. جواب قاضی را در جزئیات می‌بینی.</p>':'')+'</div>';
     SAY.a="نیت: "+INTENTS[QI].t+". جواب: "+SIMP[fk]+(dc.l?". روز "+dc.nm+": "+dc.l:"")+". "+conf+ease.replace(" · ","، ")+". "+why+".";
     SAY.b=SAY.a+" "+jt.rows.filter(function(r){return r.hits.length}).map(function(r){return "حکم "+r.name+": "+r.hits.join("؛ ")}).join(". ");
     head=head.replace("</div>",'<p style="margin:8px 0 0"><button class="btn" id="sayA">🔊 جواب</button> <button class="btn" id="sayB">🔊 با حکم‌ها</button> <button class="btn" id="shareBtn" type="button">🖼 کارت اشتراک</button></p><p class="sub" id="sayNote" style="margin:4px 0 0"></p>'+rateHtml("a")+'</div>');
@@ -832,9 +833,11 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var dl=dc.c==="s"?" امروز برای طالع تو سعد قوی است و یاور توست.":dc.c==="n"?" امروز برای طالع تو نحس است.":dc.c==="m"?" امروز برای طالع تو میانه است؛ نه یاری و نه مانع.":"";
     var mixTop=jt.tot.m>0&&jt.tot.m>=jt.tot.g&&jt.tot.m>=jt.tot.b,strongNeg=fk==="n"&&(jam||agreeF===true)&&(dc.c==="n"||jt.tot.b>=3),isEasy=!!SAD9[na1];
     var ADV=strongNeg?["احتیاط دوچندان","ad"]:(fk==="y"&&jt.tot.g>=5&&dc.c==="s")?["شتاب کن","ab"]:(fk==="n"&&jt.tot.m>0)?["آرامش خود را حفظ کن","ar"]:mixTop?["خیلی آهسته و با احتیاط","as"]:fk==="n"?["با احتیاط عمل کن","ah"]:fk==="w"?["تعجیل مکن","at"]:!isEasy?["تعجیل مکن","at"]:(fk==="y"&&dc.c!=="n")?["شتاب کن","ab"]:["با احتیاط عمل کن","ah"];
+    if(SIL)ADV=["نیت را عوض کن","ai"];
     SAY.s=(REUSE?"این همان طاسِ پیشین است که از سوی دیگر خوانده شد؛ طاس یک بار می‌افتد و هر دو سوی پرسش را پاسخ می‌دهد. ":"")+OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. "+SLV[fk][(sd>>1)%3]+es+" "+cf+dl+" "+ADV[0]+".";
     var advNeg=!(fk==="y"&&(ADV[1]==="ab"||ADV[1]==="ah"));SAY.vk=fk;SAY.vt={y:"آری، می‌شود",n:"خیر، نمی‌شود",w:"می‌شود، اما دیر",b:"می‌شود، ولی نمی‌ماند"}[fk];
     SAY.seg=(REUSE?["r0"]:[]).concat(["o"+OPK+(sd%3+1),"i"+(QI+1<10?"0":"")+(QI+1),fk+((sd>>1)%3+1)],(fk==="y"||fk==="b")?[SAD9[na1]?"e1":"e2"]:[],jam?["c1"]:agreeF===true?["c2"]:agreeF===false?["c3"]:[],dc.c?["d"+({s:1,m:2,n:3}[dc.c])]:[],[ADV[1]]);
+    if(SIL){SAY.s=OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. در هشت حکم کتاب از این نیت سخنی نیامده؛ نیت تو مشکل دارد. از جای دیگری نیت کن. "+ADV[0]+".";SAY.seg=null;SAY.vk=null;SAY.a=SAY.s;SAY.b=SAY.s}
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
     return sage+head+'<details><summary>جزئیات از کتاب ('+(TH?'فصل دزدی، ':'')+'هشت حکم و قاضی)</summary>'+o+ALGH+'</details>'}
   var SFX=(function(){var ctx=null,mg=null;
@@ -849,7 +852,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
         g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.08);g.gain.linearRampToValueAtTime(.18,t+.6);g.gain.linearRampToValueAtTime(0,t+.9);s.connect(f);f.connect(g);g.connect(mg);s.start(t);
         for(var i=0;i<9;i++){tone(150+Math.random()*60,t+.15+i*.085,.12,.16-i*.01,"triangle")}},
       verdict:function(txt){if(!on()||!init())return;var t=ctx.currentTime+1.6;
-        if(/^نمی/.test(txt)){bell(146.8,t,.3)}
+        if(/^نمی|^از جای دیگری/.test(txt)){bell(146.8,t,.3)}
         else if(/دیر|نمی‌ماند/.test(txt)){bell(329.6,t,.2);bell(440,t+.28,.2)}
         else{bell(392,t,.22);bell(587.3,t+.22,.22);bell(784,t+.44,.18)}}}})();
   var BG=(function(){var a=document.getElementById("bgm"),b=document.getElementById("musicBtn"),want=true,vol=0.35,tm=null;
