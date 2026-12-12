@@ -863,7 +863,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     add("خانهٔ ۸ (قرض، میراث و مال غایب): "+NM(8)+" ("+(s8?"سعد":"نحس")+"، "+KN[k8]+")","i",L8,"ص ۱۱۹");
     var k2=K(2);add("خرید یا فروش (خانهٔ ۲)","i",k2==="d"?"داخل: خریدن":k2==="x"?"خارج: فروختن":k2==="m"?"منقلب: هم خرید هم فروش؛ بسیار بنگر":"ثابت: نگه داشتن","ص ۶۵");
     var dir=y>n?"y":n>y?"n":null;
-    return {rows:R,y:y,n:n,dir:dir,nm:"فصل مال",hd:"فصل مال کتاب (خانهٔ دوم)",mn:rp?SR[rp]:"",txt:"از فصل مال کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
+    return {rows:R,y:y,n:n,dir:dir,nm:"فصل مال",hd:"فصل مال کتاب (خانهٔ دوم)",mn:rp?SR[rp]:"",ln:L8,txt:"از فصل مال کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
   }
   function absentWhy(h){
     var f=h[6],NS=!SAD9[f],order=[6,12,3,9,4,2,8,1],rp=0;
@@ -969,7 +969,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     if(TH&&TH.ill){var sb2=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb2+" دربارهٔ بیماری: "+(TH.death?"علاج معطل است. ":"")+TH.ill+". "+ADV[0]+".";SAY.seg=null}
     if(TH&&TH.jr){var sb4=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb4+" دربارهٔ سفر: "+(TH.dir==="y"?"سفر نیکوست و انجام می‌شود":TH.dir==="n"?"سفر نیکو نیست":"کتاب در این‌باره حکم روشنی نمی‌دهد")+"؛ جهتش "+TH.jr+" است"+(TH.jw?" و سفر آبی است":"")+". "+ADV[0]+".";SAY.seg=null}
     if(TH&&TH.mr){var sb5=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb5+" دربارهٔ "+(TH.mr==="شراکت"?"شراکت":"پیوند")+": "+(TH.dir==="y"?"نشانه‌ها به سازگاری و نیکویی می‌گویند":TH.dir==="n"?"نشانه‌ها به ناسازگاری و مخالفت می‌گویند":"کتاب در این‌باره حکم روشنی نمی‌دهد")+". "+ADV[0]+".";SAY.seg=null}
-    if(TH&&TH.nm==="فصل مال"){var sb6=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb6+" دربارهٔ مال: "+(TH.dir==="y"?"مال می‌آید":TH.dir==="n"?"مال می‌رود و نمی‌ماند":"کتاب در این‌باره حکم روشنی نمی‌دهد")+(TH.mn?"؛ راهش "+TH.mn:"")+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.nm==="فصل مال"){var sb6=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb6+" دربارهٔ مال: "+(TH.dir==="y"?"مال می‌آید":TH.dir==="n"?"مال می‌رود و نمی‌ماند":"کتاب در این‌باره حکم روشنی نمی‌دهد")+(TH.mn?"؛ راهش "+TH.mn:"")+". دربارهٔ قرض و میراث: "+TH.ln.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
     var AW=/^غایب/.test(INTENTS[QI].t)?absentWhy(h):null;
     if(AW&&fk!=="y"&&!SIL){var sb7=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb7+" دربارهٔ ماندنش: به سبب "+AW.w+" باز مانده است. "+ADV[0]+".";SAY.seg=null}
     var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL;
