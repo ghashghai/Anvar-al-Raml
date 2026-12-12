@@ -893,6 +893,30 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,nm:"فصل کار",hd:"فصل کار کتاب (خانهٔ دهم)",jb:t,txt:"از فصل کار کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
   }
+  function fearRules(h){
+    var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
+    var R=[],y=0,n=0;
+    var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
+    var k=K(8),sd=S(8),v,t;
+    if(k==="x"&&sd){v="y";t="سعدِ خارج: از غم و ترس و خطر بیرون می‌آید"}
+    else if(k==="d"&&sd){v="n";t="سعدِ داخل: ترس زیاد می‌شود"}
+    else if(k==="d"){v="n";t="نحسِ داخل: ترس بسیار است؛ باید پروا کرد تا گزندی نرسد"}
+    else if(k==="s"){v="u";t=sd?"سعدِ ثابت: ترس هست ولی باکی نیست":"نحسِ ثابت: از ترس و خطر باید پروا کرد"}
+    else if(k==="m"&&sd){v="y";t="سعدِ منقلب: از ترس بیرون می‌آید و دوباره می‌افتد، ولی باکی نیست و سرانجام نیکوست"}
+    else if(k==="m"){v="n";t="نحسِ منقلب: از ترس خالی نیست و باید پروا کرد"}
+    else{v="u";t="نحسِ خارج: کتاب در این‌باره حکم روشنی نمی‌دهد"}
+    add("خانهٔ ۸ (ترس و خطر): "+NM(8)+" ("+(sd?"سعد":"نحس")+"، "+KN[k]+")",v,t,"ص ۱۱۷ و ۱۱۸");
+    var o1=K(1)==="x",o8=K(8)==="x",i1=K(1)==="d",i8=K(8)==="d",cv,ct;
+    if(o1&&o8){cv="y";ct=(S(1)&&S(8))?"هر دو سعد و خارج: هیچ نکبت و آفتی به پرسنده نمی‌رسد":(!S(1)&&!S(8))?"هر دو نحس و خارج: از آن رویداد بی‌رنج و بی‌زحمت خلاص می‌یابد":"هر دو خارج: ترس می‌گذرد"}
+    else if(S(1)&&S(8)&&(i1||K(1)==="s")&&(i8||K(8)==="s")){cv="y";ct="هر دو سعد و داخل: ترس اندک است و زحمتی نمی‌رسد"}
+    else if((i1&&!S(1))||(i8&&!S(8))){cv="n";ct="نحسِ داخل: ترس و نکبت و آفت بسیار است"}
+    else{cv="u";ct="حالت میانه؛ حکم روشنی نیست"}
+    add("خانهٔ ۱ و ۸: "+NM(1)+" و "+NM(8),cv,ct,"ص ۱۱۹");
+    var rp=[6,12].some(function(i){return h[i-1]===h[7]||h[i-1]===h[0]});
+    add("شکل خانهٔ ۱ یا ۸ در خانهٔ ۶ یا ۱۲",rp?"n":"u",rp?"تکرار شده: نشانهٔ زحمت بسیار":"تکرار نشده؛ رأیی نیست","ص ۱۱۹");
+    var dir=y>n?"y":n>y?"n":null;
+    return {rows:R,y:y,n:n,dir:dir,nm:"فصل ترس",hd:"فصل ترس و خطر کتاب (خانهٔ هشتم)",fr:t,txt:"از فصل ترس کتاب: "+y+" قاعده به سود ایمنی و "+n+" قاعده به زیان"};
+  }
   var ALGH="<details class=\"alg\" style=\"margin-top:12px\"><summary><b>راهِ این فال و نقشهٔ کتاب</b></summary><div style=\"font-size:12.5px;line-height:2.1\">\n<h3 style=\"margin:8px 0 2px\">کتاب</h3>\n<p style=\"margin:0\">«انوار الرمل» نزدیک به ۵۳۰ صفحه است و دلش شانزده شکل است؛ شاخه‌هایی که از آن می‌رویند، ساختن خانه‌ها و خواندن حکم هر خانه است، و بعد دزد و گمشده و سفر و پیوند و شراکت. حدود ۲۴۰ صفحه به هستهٔ حکم‌ها می‌رسد، حدود ۹۰ صفحه به ساختن و روش، حدود ۴۰ صفحه به سال و فصل و روز، و حدود ۳۰ صفحه به جدول و فهرست. نزدیک به یک‌چهارم کتاب هنوز در شمارش ما روشن نیست. این اعداد برآوردند، نه شمارش دقیق.</p>\n<h3 style=\"margin:10px 0 2px\">راه فال، گام به گام</h3>\n<p style=\"margin:0\"><b>۱. نیت.</b> پرسنده نیتش را برمی‌گزیند؛ هر نیت به یکی از دوازده خانه می‌رسد، و می‌گوید رسیدن می‌خواهد (اتصال) یا رها شدن (انفصال).<br>\n<b>۲. طاس.</b> چهار بار طاس می‌افتد و چهار شکل نخستین زاده می‌شوند. از جمع‌کردن نقطه‌هایشان، فرد و زوج، شانزده خانه یکی پس از دیگری پیدا می‌شوند: دختران، نوه‌ها، دو گواه، قاضی و آشتی‌دهنده.<br>\n<b>۳. نام و طبع.</b> هر شکل از جدول کتاب نامی و طبعی دارد: داخل، خارج، ثابت یا منقلب؛ سعد یا نحس.<br>\n<b>۴. هشت حکم.</b> هشت مثلث از شکل‌ها بسته می‌شود و حکم هر کدام از کتاب خوانده می‌شود. از هر حکم فقط تکه‌ای برداشته می‌شود که از نیت تو سخن گفته، و خوب یا بد بودنش از واژه‌های خود کتاب سنجیده می‌شود. رأی بیشتر می‌ماند.<br>\n<b>۵. قاضی.</b> اگر هشت حکم خاموش یا برابر ماندند، قاضی جواب می‌دهد. اگر قاضی با حکم‌ها هم‌نظر نبود، فال «با احتیاط» خوانده می‌شود. اگر قاضی «جماعت» بود، کتاب حکم را قطعی می‌داند.<br>\n<b>۶. دزدی.</b> نیت دزدی راه خودش را دارد و از فصل دزدی کتاب می‌گذرد.<br>\n<b>۷. روز و طالع.</b> روز بر طالع تو سنجیده می‌شود؛ جواب را نمی‌گرداند، فقط می‌گوید این فال چقدر استوار است و نصیحت پایانی را رنگ می‌دهد.<br>\n<b>۸. ابزارهای دیگر.</b> روش بربر، مغرب و مصر فقط برای وارسی‌اند؛ رأی نمی‌دهند.</p>\n<h3 style=\"margin:10px 0 2px\">وفاداری</h3>\n<p style=\"margin:0\">برنامه چیزی از خود نمی‌افزاید. هر حکم از کتاب است و شمارهٔ صفحه دارد. هرجا کتاب خاموش مانده، برنامه نیز خاموش می‌ماند و همین را می‌گوید؛ و در رمل، خاموشیِ حکم‌ها خود حکم است: نیت پرسش درست نبوده، نیت را دگرگون کن و از جای دیگر بجوی.</p>\n</div></details>";
   function verdict(h){
     var want=(QT==="a")?"d":"x",opp=(QT==="a")?"x":"d";
@@ -934,7 +958,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
@@ -988,13 +1012,14 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     SAY.seg=(REUSE?["r0"]:[]).concat(["o"+OPK+(sd%3+1),"i"+(QI+1<10?"0":"")+(QI+1),fk+((sd>>1)%3+1)],(fk==="y"||fk==="b")?[SAD9[na1]?"e1":"e2"]:[],jam?["c1"]:agreeF===true?["c2"]:[],dc.c?["d"+({s:1,m:2,n:3}[dc.c])]:[],[ADV[1]]);
     if(SIL){SAY.s=OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. در هشت حکم کتاب از این نیت سخنی نیامده؛ نیت تو مشکل دارد. از جای دیگری نیت کن. "+ADV[0]+".";SAY.seg=null;SAY.vk=null;SAY.a=SAY.s;SAY.b=SAY.s}
     if(TH&&TH.sx){var sb=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb+" دربارهٔ دزد: "+(TH.sx==="نر"?"مرد است":TH.sx==="ماده"?"زن است":"جنسش روشن نیست")+"؛ در سوی "+TH.d7+" است و به سوی "+TH.d12+" رفته است. و مال: "+(TH.dir==="y"?"بازمی‌گردد یا پیدا می‌شود":TH.dir==="n"?"واقعاً دزدیده شده و بازنمی‌گردد":"کتاب در این‌باره حکم روشنی نمی‌دهد")+". "+ADV[0]+".";SAY.seg=null}
-    if(TH&&TH.ill){var sb2=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb2+" دربارهٔ بیماری: "+(TH.death?"علاج معطل است. ":"")+TH.ill+". "+ADV[0]+".";SAY.seg=null}
-    if(TH&&TH.jr){var sb4=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb4+" دربارهٔ سفر: "+(TH.dir==="y"?"سفر نیکوست و انجام می‌شود":TH.dir==="n"?"سفر نیکو نیست":"کتاب در این‌باره حکم روشنی نمی‌دهد")+"؛ جهتش "+TH.jr+" است"+(TH.jw?" و سفر آبی است":"")+". "+ADV[0]+".";SAY.seg=null}
-    if(TH&&TH.mr){var sb5=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb5+" دربارهٔ "+(TH.mr==="شراکت"?"شراکت":"پیوند")+": "+(TH.dir==="y"?"نشانه‌ها به سازگاری و نیکویی می‌گویند":TH.dir==="n"?"نشانه‌ها به ناسازگاری و مخالفت می‌گویند":"کتاب در این‌باره حکم روشنی نمی‌دهد")+". "+ADV[0]+".";SAY.seg=null}
-    if(TH&&TH.nm==="فصل مال"){var sb6=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb6+" دربارهٔ مال: "+(TH.dir==="y"?"مال می‌آید":TH.dir==="n"?"مال می‌رود و نمی‌ماند":"کتاب در این‌باره حکم روشنی نمی‌دهد")+(TH.mn?"؛ راهش "+TH.mn:"")+". دربارهٔ قرض و میراث: "+TH.ln.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.ill&&!SIL){var sb2=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb2+" دربارهٔ بیماری: "+(TH.death?"علاج معطل است. ":"")+TH.ill+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.jr&&!SIL){var sb4=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb4+" دربارهٔ سفر: "+(TH.dir==="y"?"سفر نیکوست و انجام می‌شود":TH.dir==="n"?"سفر نیکو نیست":"کتاب در این‌باره حکم روشنی نمی‌دهد")+"؛ جهتش "+TH.jr+" است"+(TH.jw?" و سفر آبی است":"")+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.mr&&!SIL){var sb5=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb5+" دربارهٔ "+(TH.mr==="شراکت"?"شراکت":"پیوند")+": "+(TH.dir==="y"?"نشانه‌ها به سازگاری و نیکویی می‌گویند":TH.dir==="n"?"نشانه‌ها به ناسازگاری و مخالفت می‌گویند":"کتاب در این‌باره حکم روشنی نمی‌دهد")+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.nm==="فصل مال"&&!SIL){var sb6=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb6+" دربارهٔ مال: "+(TH.dir==="y"?"مال می‌آید":TH.dir==="n"?"مال می‌رود و نمی‌ماند":"کتاب در این‌باره حکم روشنی نمی‌دهد")+(TH.mn?"؛ راهش "+TH.mn:"")+". دربارهٔ قرض و میراث: "+TH.ln.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
     var AW=/^غایب/.test(INTENTS[QI].t)?absentWhy(h):null;
     if(AW&&fk!=="y"&&!SIL){var sb7=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb7+" دربارهٔ ماندنش: به سبب "+AW.w+" باز مانده است. "+ADV[0]+".";SAY.seg=null}
-    if(TH&&TH.jb){var sb8=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb8+" دربارهٔ کار: "+TH.jb.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.jb&&!SIL){var sb8=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb8+" دربارهٔ کار: "+TH.jb.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.fr&&!SIL){var sb9=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb9+" دربارهٔ ترس: "+TH.fr.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
     var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL;
     if(TMs&&TM.t){var sb3=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb3+" دربارهٔ زمان: "+TM.t+" (نشانهٔ کتاب، نه حکم قطعی). "+ADV[0]+".";SAY.seg=null}
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
