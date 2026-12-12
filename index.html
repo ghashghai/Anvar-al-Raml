@@ -917,6 +917,34 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,nm:"فصل ترس",hd:"فصل ترس و خطر کتاب (خانهٔ هشتم)",fr:t,txt:"از فصل ترس کتاب: "+y+" قاعده به سود ایمنی و "+n+" قاعده به زیان"};
   }
+  function feudRules(h,en){
+    var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
+    var R=[],y=0,n=0,say="";
+    var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
+    if(en){
+      var k=K(12),sd=S(12),v,t;
+      if(k==="d"&&sd){v="n";t="سعدِ داخل: دشمن هست و نیرومند است و با اختیار آمادهٔ زیان رساندن"}
+      else if(k==="d"){v="n";t="نحسِ داخل: دشمن بی‌اختیار دشمنی می‌کند؛ باید پروا کرد"}
+      else if(k==="x"&&sd){v="y";t="سعدِ خارج: دشمن با اختیار خودش دشمنی را رها می‌کند"}
+      else if(k==="x"){v="y";t="نحسِ خارج: دشمن بدحال است (خوانش این حالت ضعیف است)"}
+      else if(k==="s"&&sd){v="u";t="سعدِ ثابت: دشمنی را آشکار نمی‌کند و در دل نگه می‌دارد؛ زحمتی نمی‌رساند"}
+      else if(k==="s"){v="n";t="نحسِ ثابت: نفاق و کینه در دل دارد؛ از او دوری کن"}
+      else if(sd){v="y";t="سعدِ منقلب: دشمن گاهی دشمنی می‌کند و گاهی نه؛ زیانی به تو نمی‌رسد"}
+      else{v="n";t="نحسِ منقلب: دشمنی بی‌اختیار است؛ پروا کن"}
+      add("خانهٔ ۱۲ (دشمن): "+NM(12)+" ("+(sd?"سعد":"نحس")+"، "+KN[k]+")",v,t,"ص ۱۳۵ و ۱۳۶");say=t.replace(/^[^:]*: /,"");
+      var a=[1,2,9].filter(S).length,b=[7,8,12].filter(S).length;
+      add("خانهٔ ۱ و ۲ و ۹ در برابر ۷ و ۸ و ۱۲ (چیرگی؛ «قوت» را با سعد بودن سنجیده‌ام)",a>b?"y":a<b?"n":"u",a>b?"پرسنده بر دشمن چیره می‌شود":a<b?"دشمن چیره می‌شود":"برابر؛ رأیی نیست","ص ۱۳۶");
+      var rp=0;[1,2,3,4].some(function(i){if(h[i-1]===h[11]){rp=i;return true}return false});
+      if(rp)add("شکل خانهٔ ۱۲ در خانهٔ "+rp+" تکرار شده","i",rp===1?"سبب دشمنی از خودِ پرسنده است":rp===2?"سبب دشمنی مال و معاش است":rp===3?"سبب دشمنی خویشان و نقل و حرکت است":"سبب دشمنی خانه و ملک است","ص ۱۳۶");
+    }else{
+      var s1=S(1),s7=S(7);
+      add("خانهٔ ۱ (پرسنده) و ۷ (حریف): "+NM(1)+" و "+NM(7),s1&&!s7?"y":!s1&&s7?"n":"u",s1&&!s7?"شکل پرسنده سعد و حریف نحس: چیرگی با پرسنده است":!s1&&s7?"شکل حریف سعد و پرسنده نحس: چیرگی با حریف است":"هر دو یک‌سان؛ رأیی نیست","ص ۱۲۷");
+      add("خانهٔ ۱۰ (قاضی): "+NM(10)+" ("+(S(10)?"سعد":"نحس")+")","i","قاضی نیز با شکل سعد، نیک‌حال است؛ در هر سه خانه، صاحب شکل سعد چیره می‌شود","ص ۱۲۷");
+      say=s1&&!s7?"چیرگی با پرسنده است":!s1&&s7?"چیرگی با حریف است":"چیرگی روشن نیست";
+    }
+    var dir=y>n?"y":n>y?"n":null;
+    return {rows:R,y:y,n:n,dir:dir,nm:en?"فصل دشمن":"فصل دعوا",hd:en?"فصل دشمنان کتاب (خانهٔ دوازدهم)":"فصل دعوا کتاب (حریف و قاضی)",fd:say,fdk:en?"دشمن":"دعوا",txt:"از "+(en?"فصل دشمن":"فصل دعوا")+" کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
+  }
   var ALGH="<details class=\"alg\" style=\"margin-top:12px\"><summary><b>راهِ این فال و نقشهٔ کتاب</b></summary><div style=\"font-size:12.5px;line-height:2.1\">\n<h3 style=\"margin:8px 0 2px\">کتاب</h3>\n<p style=\"margin:0\">«انوار الرمل» نزدیک به ۵۳۰ صفحه است و دلش شانزده شکل است؛ شاخه‌هایی که از آن می‌رویند، ساختن خانه‌ها و خواندن حکم هر خانه است، و بعد دزد و گمشده و سفر و پیوند و شراکت. حدود ۲۴۰ صفحه به هستهٔ حکم‌ها می‌رسد، حدود ۹۰ صفحه به ساختن و روش، حدود ۴۰ صفحه به سال و فصل و روز، و حدود ۳۰ صفحه به جدول و فهرست. نزدیک به یک‌چهارم کتاب هنوز در شمارش ما روشن نیست. این اعداد برآوردند، نه شمارش دقیق.</p>\n<h3 style=\"margin:10px 0 2px\">راه فال، گام به گام</h3>\n<p style=\"margin:0\"><b>۱. نیت.</b> پرسنده نیتش را برمی‌گزیند؛ هر نیت به یکی از دوازده خانه می‌رسد، و می‌گوید رسیدن می‌خواهد (اتصال) یا رها شدن (انفصال).<br>\n<b>۲. طاس.</b> چهار بار طاس می‌افتد و چهار شکل نخستین زاده می‌شوند. از جمع‌کردن نقطه‌هایشان، فرد و زوج، شانزده خانه یکی پس از دیگری پیدا می‌شوند: دختران، نوه‌ها، دو گواه، قاضی و آشتی‌دهنده.<br>\n<b>۳. نام و طبع.</b> هر شکل از جدول کتاب نامی و طبعی دارد: داخل، خارج، ثابت یا منقلب؛ سعد یا نحس.<br>\n<b>۴. هشت حکم.</b> هشت مثلث از شکل‌ها بسته می‌شود و حکم هر کدام از کتاب خوانده می‌شود. از هر حکم فقط تکه‌ای برداشته می‌شود که از نیت تو سخن گفته، و خوب یا بد بودنش از واژه‌های خود کتاب سنجیده می‌شود. رأی بیشتر می‌ماند.<br>\n<b>۵. قاضی.</b> اگر هشت حکم خاموش یا برابر ماندند، قاضی جواب می‌دهد. اگر قاضی با حکم‌ها هم‌نظر نبود، فال «با احتیاط» خوانده می‌شود. اگر قاضی «جماعت» بود، کتاب حکم را قطعی می‌داند.<br>\n<b>۶. دزدی.</b> نیت دزدی راه خودش را دارد و از فصل دزدی کتاب می‌گذرد.<br>\n<b>۷. روز و طالع.</b> روز بر طالع تو سنجیده می‌شود؛ جواب را نمی‌گرداند، فقط می‌گوید این فال چقدر استوار است و نصیحت پایانی را رنگ می‌دهد.<br>\n<b>۸. ابزارهای دیگر.</b> روش بربر، مغرب و مصر فقط برای وارسی‌اند؛ رأی نمی‌دهند.</p>\n<h3 style=\"margin:10px 0 2px\">وفاداری</h3>\n<p style=\"margin:0\">برنامه چیزی از خود نمی‌افزاید. هر حکم از کتاب است و شمارهٔ صفحه دارد. هرجا کتاب خاموش مانده، برنامه نیز خاموش می‌ماند و همین را می‌گوید؛ و در رمل، خاموشیِ حکم‌ها خود حکم است: نیت پرسش درست نبوده، نیت را دگرگون کن و از جای دیگر بجوی.</p>\n</div></details>";
   function verdict(h){
     var want=(QT==="a")?"d":"x",opp=(QT==="a")?"x":"d";
@@ -958,7 +986,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
@@ -1020,6 +1048,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     if(AW&&fk!=="y"&&!SIL){var sb7=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb7+" دربارهٔ ماندنش: به سبب "+AW.w+" باز مانده است. "+ADV[0]+".";SAY.seg=null}
     if(TH&&TH.jb&&!SIL){var sb8=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb8+" دربارهٔ کار: "+TH.jb.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
     if(TH&&TH.fr&&!SIL){var sb9=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb9+" دربارهٔ ترس: "+TH.fr.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.fd&&!SIL){var sb10=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb10+" دربارهٔ "+TH.fdk+": "+TH.fd+". "+ADV[0]+".";SAY.seg=null}
     var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL;
     if(TMs&&TM.t){var sb3=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb3+" دربارهٔ زمان: "+TM.t+" (نشانهٔ کتاب، نه حکم قطعی). "+ADV[0]+".";SAY.seg=null}
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
