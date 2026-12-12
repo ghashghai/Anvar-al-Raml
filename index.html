@@ -947,7 +947,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var OPS={y:["ای جوینده، شن‌ها روان شدند.","بنشین جوینده؛ شن‌ها آسان و روان شدند.","شن‌ها روان شدند و نقش‌ها گویا شدند، جوینده."],n:["ای جوینده، آواز سنگ‌ها را شنیدم.","آرام باش جوینده؛ سنگ‌ها آواز سر دادند.","بنشین و بشنو، جوینده؛ آواز سنگ‌ها برخاست."],m:["ای جوینده، صدای ریگ‌ها را شنیدم.","آرام باش جوینده؛ صدای ریگ‌ها گویا شد.","بنشین و بشنو، جوینده؛ ریگ‌ها سخن گفتند."]},OPK=fk==="y"?"y":fk==="n"?"n":"m",OP=OPS[OPK];
     var sd=h.join("").split("").reduce(function(a,c){return a+c.charCodeAt(0)},0);
     var nt=INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0];
-    var cf=jam?"این حکم قطعی است.":agreeF===true?"حکم‌ها و قاضی هم‌نظرند.":agreeF===false?"اما قاضی با حکم‌ها یک‌دل نیست؛ با احتیاط بخوان.":"";
+    var cf=jam?"این حکم قطعی است.":agreeF===true?"حکم‌ها و قاضی هم‌نظرند.":agreeF===false?"":"";
     var es=(fk==="y"||fk==="b")?(SAD9[na1]?" کار با آسانی پیش می‌رود.":" کار با دشواری پیش می‌رود."):"";
     var dl=dc.c==="s"?" امروز برای طالع تو سعد قوی است و یاور توست.":dc.c==="n"?" امروز برای طالع تو نحس است.":dc.c==="m"?" امروز برای طالع تو میانه است؛ نه یاری و نه مانع.":"";
     var mixTop=jt.tot.m>0&&jt.tot.m>=jt.tot.g&&jt.tot.m>=jt.tot.b,strongNeg=fk==="n"&&(jam||agreeF===true)&&(dc.c==="n"||jt.tot.b>=3),isEasy=!!SAD9[na1];
@@ -955,7 +955,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     if(SIL)ADV=["نیت را عوض کن","ai"];
     SAY.s=(REUSE?"این همان طاسِ پیشین است که از سوی دیگر خوانده شد؛ طاس یک بار می‌افتد و هر دو سوی پرسش را پاسخ می‌دهد. ":"")+OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. "+SLV[fk][(sd>>1)%3]+es+" "+cf+dl+" "+ADV[0]+".";
     var advNeg=!(fk==="y"&&(ADV[1]==="ab"||ADV[1]==="ah"));SAY.vk=fk;SAY.vt={y:"آری، می‌شود",n:"خیر، نمی‌شود",w:"می‌شود، اما دیر",b:"می‌شود، ولی نمی‌ماند"}[fk];
-    SAY.seg=(REUSE?["r0"]:[]).concat(["o"+OPK+(sd%3+1),"i"+(QI+1<10?"0":"")+(QI+1),fk+((sd>>1)%3+1)],(fk==="y"||fk==="b")?[SAD9[na1]?"e1":"e2"]:[],jam?["c1"]:agreeF===true?["c2"]:agreeF===false?["c3"]:[],dc.c?["d"+({s:1,m:2,n:3}[dc.c])]:[],[ADV[1]]);
+    SAY.seg=(REUSE?["r0"]:[]).concat(["o"+OPK+(sd%3+1),"i"+(QI+1<10?"0":"")+(QI+1),fk+((sd>>1)%3+1)],(fk==="y"||fk==="b")?[SAD9[na1]?"e1":"e2"]:[],jam?["c1"]:agreeF===true?["c2"]:[],dc.c?["d"+({s:1,m:2,n:3}[dc.c])]:[],[ADV[1]]);
     if(SIL){SAY.s=OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. در هشت حکم کتاب از این نیت سخنی نیامده؛ نیت تو مشکل دارد. از جای دیگری نیت کن. "+ADV[0]+".";SAY.seg=null;SAY.vk=null;SAY.a=SAY.s;SAY.b=SAY.s}
     if(TH&&TH.sx){var sb=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb+" دربارهٔ دزد: "+(TH.sx==="نر"?"مرد است":TH.sx==="ماده"?"زن است":"جنسش روشن نیست")+"؛ در سوی "+TH.d7+" است و به سوی "+TH.d12+" رفته است. و مال: "+(TH.dir==="y"?"بازمی‌گردد یا پیدا می‌شود":TH.dir==="n"?"واقعاً دزدیده شده و بازنمی‌گردد":"کتاب در این‌باره حکم روشنی نمی‌دهد")+". "+ADV[0]+".";SAY.seg=null}
     if(TH&&TH.ill){var sb2=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb2+" دربارهٔ بیماری: "+(TH.death?"علاج معطل است. ":"")+TH.ill+". "+ADV[0]+".";SAY.seg=null}
