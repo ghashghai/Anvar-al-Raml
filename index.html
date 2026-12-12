@@ -755,6 +755,29 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var txt="از فصل دزدی کتاب: "+y+" قاعده به سود یافتن و "+n+" قاعده به زیان";
     return {rows:R,y:y,n:n,dir:dir,txt:txt,sx:sxr,d7:DR[K(7)],d12:DR[K(12)]};
   }
+  function illRules(h){
+    var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
+    var R=[],y=0,n=0;
+    var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
+    var d4=[1,4,7,2].every(function(i){return !S(i)});
+    add("خانهٔ ۱ و ۴ و ۷ و ۲: "+NM(1)+"، "+NM(4)+"، "+NM(7)+"، "+NM(2),d4?"n":"u",d4?"هر چهار نحس: نشانهٔ مرگ بیمار است":"هر چهار نحس نیستند؛ از این راه نشانهٔ مرگی نیست","ص ۸۸");
+    var p=xor(h[5],h[11]),sp=!!SAD9[p],kp=KIND[p],t,v,pt;
+    if(!sp&&(kp==="d"||kp==="s")){v="n";t="بیماری دراز می‌کشد و بهبودی نمی‌یابد"}
+    else if(!sp&&kp==="x"){v="u";t="بیماری سخت است و دشواری می‌کشد"}
+    else if(sp&&(kp==="d"||kp==="s")){v="y";t="بیماری دراز می‌کشد، ولی سرانجام بهبود می‌یابد"}
+    else if(sp&&kp==="x"){v="y";t="زود و آسان بهبود می‌یابد"}
+    else if(!sp){v="u";t="رنج می‌کشد، نیمه‌بهبودی می‌یابد و بیماری بازمی‌گردد؛ بهبودی کامل نیست"}
+    else{v="y";t="رنج آسان می‌گذرد و مدتی بهتر می‌شود"}
+    add("حاصل‌ضرب خانهٔ ۶ و ۱۲: "+(NAME[p]||"-")+" ("+(sp?"سعد":"نحس")+"، "+KN[kp]+")",v,t,"ص ۸۸");
+    add("خانهٔ ۴ (درمان): "+NM(4),S(4)?"y":"n",S(4)?"سعد: درمان سودمند است":"نحس: درمان بی‌سود است","ص ۸۷");
+    add("خانهٔ ۶ (حال بیمار): "+NM(6)+" ("+(S(6)?"سعد":"نحس")+"، "+KN[K(6)]+")","i",(K(6)==="d"?"داخل: رنج افزون است":K(6)==="x"?"خارج: رنج کم می‌شود":K(6)==="s"?"ثابت: بیماری می‌ماند":"منقلب: بیماری دگرگون می‌شود")+(S(6)?"؛ سعد: درمان‌پذیر است":""),"ص ۸۷");
+    var ty={x:"آتشی: گرمی و صفرا، درد سر و گردن و چشم",m:"بادی: خون و تب گرم، درد گوش و دست",s:"آبی: رطوبت و سودا",d:"خاکی: خشکی"};
+    add("نوع بیماری از عنصر خانهٔ ۶","i",ty[K(6)],"ص ۸۷");
+    add("خانهٔ ۱ (پزشک): "+NM(1),"i",S(1)?"سعد: پزشک دانا و ماهر است":"نحس: پزشک ناآگاه است","ص ۸۷");
+    add("خانهٔ ۲ (دارو): "+NM(2),"i",S(2)?(K(2)==="x"?"سعدِ خارج: با آسانی بهبود می‌آید":"سعد: دارو سودمند است"):"نحس: بهبود با دشواری است","ص ۸۷");
+    var dir=y>n?"y":n>y?"n":null;
+    return {rows:R,y:y,n:n,dir:dir,nm:"فصل بیماری",ill:t,death:d4,txt:"از فصل بیماری کتاب: "+y+" قاعده به سود بهبود و "+n+" قاعده به زیان"};
+  }
   var ALGH="<details class=\"alg\" style=\"margin-top:12px\"><summary><b>راهِ این فال و نقشهٔ کتاب</b></summary><div style=\"font-size:12.5px;line-height:2.1\">\n<h3 style=\"margin:8px 0 2px\">کتاب</h3>\n<p style=\"margin:0\">«انوار الرمل» نزدیک به ۵۳۰ صفحه است و دلش شانزده شکل است؛ شاخه‌هایی که از آن می‌رویند، ساختن خانه‌ها و خواندن حکم هر خانه است، و بعد دزد و گمشده و سفر و پیوند و شراکت. حدود ۲۴۰ صفحه به هستهٔ حکم‌ها می‌رسد، حدود ۹۰ صفحه به ساختن و روش، حدود ۴۰ صفحه به سال و فصل و روز، و حدود ۳۰ صفحه به جدول و فهرست. نزدیک به یک‌چهارم کتاب هنوز در شمارش ما روشن نیست. این اعداد برآوردند، نه شمارش دقیق.</p>\n<h3 style=\"margin:10px 0 2px\">راه فال، گام به گام</h3>\n<p style=\"margin:0\"><b>۱. نیت.</b> پرسنده نیتش را برمی‌گزیند؛ هر نیت به یکی از دوازده خانه می‌رسد، و می‌گوید رسیدن می‌خواهد (اتصال) یا رها شدن (انفصال).<br>\n<b>۲. طاس.</b> چهار بار طاس می‌افتد و چهار شکل نخستین زاده می‌شوند. از جمع‌کردن نقطه‌هایشان، فرد و زوج، شانزده خانه یکی پس از دیگری پیدا می‌شوند: دختران، نوه‌ها، دو گواه، قاضی و آشتی‌دهنده.<br>\n<b>۳. نام و طبع.</b> هر شکل از جدول کتاب نامی و طبعی دارد: داخل، خارج، ثابت یا منقلب؛ سعد یا نحس.<br>\n<b>۴. هشت حکم.</b> هشت مثلث از شکل‌ها بسته می‌شود و حکم هر کدام از کتاب خوانده می‌شود. از هر حکم فقط تکه‌ای برداشته می‌شود که از نیت تو سخن گفته، و خوب یا بد بودنش از واژه‌های خود کتاب سنجیده می‌شود. رأی بیشتر می‌ماند.<br>\n<b>۵. قاضی.</b> اگر هشت حکم خاموش یا برابر ماندند، قاضی جواب می‌دهد. اگر قاضی با حکم‌ها هم‌نظر نبود، فال «با احتیاط» خوانده می‌شود. اگر قاضی «جماعت» بود، کتاب حکم را قطعی می‌داند.<br>\n<b>۶. دزدی.</b> نیت دزدی راه خودش را دارد و از فصل دزدی کتاب می‌گذرد.<br>\n<b>۷. روز و طالع.</b> روز بر طالع تو سنجیده می‌شود؛ جواب را نمی‌گرداند، فقط می‌گوید این فال چقدر استوار است و نصیحت پایانی را رنگ می‌دهد.<br>\n<b>۸. ابزارهای دیگر.</b> روش بربر، مغرب و مصر فقط برای وارسی‌اند؛ رأی نمی‌دهند.</p>\n<h3 style=\"margin:10px 0 2px\">وفاداری</h3>\n<p style=\"margin:0\">برنامه چیزی از خود نمی‌افزاید. هر حکم از کتاب است و شمارهٔ صفحه دارد. هرجا کتاب خاموش مانده، برنامه نیز خاموش می‌ماند و همین را می‌گوید؛ و در رمل، خاموشیِ حکم‌ها خود حکم است: نیت پرسش درست نبوده، نیت را دگرگون کن و از جای دیگر بجوی.</p>\n</div></details>";
   function verdict(h){
     var want=(QT==="a")?"d":"x",opp=(QT==="a")?"x":"d";
@@ -796,14 +819,14 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
     var o='<div class="note"><h3>هشت حکم و قاضی؛ حکم‌های مربوط به نیت</h3>';
     o+='<p><b>نیت:</b> '+INTENTS[QI].t+' (خانهٔ '+QH+')'+' · نوع سؤال: '+(QT==="a"?"اتصال (رسیدن، حصول): داخل = شدن":"انفصال (سفر، خلاصی): خارج = شدن")+'</p>';
     var JL={g:"متن خوب",b:"متن بد",m:"متن مختلط",u:"متن بی‌نظر",n:"ذکر نشده"},JC={g:"var(--good)",b:"var(--bad)",m:"var(--muted)",u:"var(--muted)",n:"var(--muted)"};
-    if(TH){o+='<h3 style="margin-top:12px">فصل دزدی کتاب (سارق و مسروق)</h3><p style="font-size:11px">برای این نیت، حکم اصلی از قاعده‌های خودِ فصل دزدی کتاب گرفته می‌شود. هر قاعده سعد یا نحس بودن و داخل یا خارج بودن خانه‌های نام‌برده را می‌سنجد. اکثریتِ قاعده‌ها حکم را می‌دهد. اگر برابر شوند، به هشت حکم و بعد قاضی برمی‌گردیم.</p>';
+    if(TH){o+='<h3 style="margin-top:12px">'+(TH.nm?'فصل بیماری کتاب (بیمار و پزشک)':'فصل دزدی کتاب (سارق و مسروق)')+'</h3><p style="font-size:11px">برای این نیت، حکم اصلی از قاعده‌های خودِ '+(TH.nm?'فصل بیماری':'فصل دزدی')+' کتاب گرفته می‌شود. هر قاعده سعد یا نحس بودن و داخل یا خارج بودن خانه‌های نام‌برده را می‌سنجد. اکثریتِ قاعده‌ها حکم را می‌دهد. اگر برابر شوند، به هشت حکم و بعد قاضی برمی‌گردیم.</p>';
       TH.rows.forEach(function(r){var c=r.v==="y"?"var(--good)":r.v==="n"?"var(--bad)":"var(--muted)",l=r.v==="y"?"به سود یافتن":r.v==="n"?"به زیان":r.v==="i"?"آگاهی":"بدون رأی";o+='<div style="border-top:1px solid #8884;padding:4px 0;font-size:12px"><b>'+esc(r.t)+'</b> <span style="color:'+c+'"><b>'+l+'</b></span><br><span style="opacity:.85">'+esc(r.note)+' ('+r.pg+')</span></div>'});
       o+='<p><b>'+TH.txt+'</b> ← <b>'+(TH.dir?VL[TH.dir]:"برابر؛ جواب از هشت حکم و قاضی")+'</b></p>'}
     o+='<h3 style="margin-top:12px">'+(TH?'۱) ':'۱) ')+'هشت حکم؛ فقط بخش‌های مربوط به نیت</h3><p style="font-size:11px">از متن هر حکم، تکه‌هایی که به نیت (خانهٔ '+QH+') مربوط است جدا شد؛ خوب یا بد بودن هر تکه از واژه‌های خودِ متن (مانند خیر، کشایش، سلامت / خسارت، غم، ترس) شمرده شد. اگر خودِ واژهٔ نیت خوب یا بد بود (مثل «غم» یا «خیر») شمرده شد، مگر در نیت‌های ناخوشایند (ترس، دزدی، دشمنان، دعوا، بیماری)؛ «هیچ … نبود» معنا را وارونه می‌کند. شمارش خودکار است؛ خودت هم بخوان.</p>';
@@ -815,7 +838,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     o+='<p style="font-size:12.5px;margin:6px 0 0"><b>ابزارهای وارسی:</b> آمدن '+KC["آمدن"]+' · رفتن '+KC["رفتن"]+' · توقف '+KC["توقف"]+' · برگشت '+KC["برگشت"]+'<br><span style="opacity:.8">فقط برای وارسی‌اند؛ رأی ندارند و ممکن است با جواب فرق کنند.</span></p>';
     var tw=vote(jam?KIND[h[12]]:KIND[h[14]]),twT=VL[tw]+" (قاضی: "+(NAME[h[14]]||"؟")+")";
     var f;
-    if(TH&&TH.dir){f=(jdir===tw)?"حکم محکم: "+VL[jdir]+" — فصل دزدی و قاضی هم‌نظرند":"فصل دزدی: "+VL[jdir]+" · قاضی: "+twT+" ← ناهم‌نظر؛ با احتیاط بخوان"}
+    if(TH&&TH.dir){f=(jdir===tw)?"حکم محکم: "+VL[jdir]+" — "+(TH.nm||"فصل دزدی")+" و قاضی هم‌نظرند":(TH.nm||"فصل دزدی")+": "+VL[jdir]+" · قاضی: "+twT+" ← ناهم‌نظر؛ با احتیاط بخوان"}
     else if(jdir){f=(jdir===tw)?"حکم محکم: "+VL[jdir]+" — هشت حکم و قاضی هم‌نظرند":"حکم هشت‌گانه: "+VL[jdir]+" · قاضی: "+twT+" ← ناهم‌نظر؛ با احتیاط بخوان"}
     else f="کتاب در هشت حکم از این نیت روشن نگفته؛ حکم قاضی: "+twT;
     var sa=SAD9[na1]?"سعد ← با آسانی و اختیار":"نحس ← با دشواری و بی‌اختیار";
@@ -850,8 +873,9 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     SAY.seg=(REUSE?["r0"]:[]).concat(["o"+OPK+(sd%3+1),"i"+(QI+1<10?"0":"")+(QI+1),fk+((sd>>1)%3+1)],(fk==="y"||fk==="b")?[SAD9[na1]?"e1":"e2"]:[],jam?["c1"]:agreeF===true?["c2"]:agreeF===false?["c3"]:[],dc.c?["d"+({s:1,m:2,n:3}[dc.c])]:[],[ADV[1]]);
     if(SIL){SAY.s=OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. در هشت حکم کتاب از این نیت سخنی نیامده؛ نیت تو مشکل دارد. از جای دیگری نیت کن. "+ADV[0]+".";SAY.seg=null;SAY.vk=null;SAY.a=SAY.s;SAY.b=SAY.s}
     if(TH&&TH.sx){var sb=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb+" دربارهٔ دزد: "+(TH.sx==="نر"?"مرد است":TH.sx==="ماده"?"زن است":"جنسش روشن نیست")+"؛ در سوی "+TH.d7+" است و به سوی "+TH.d12+" رفته است. و مال: "+(TH.dir==="y"?"بازمی‌گردد یا پیدا می‌شود":TH.dir==="n"?"واقعاً دزدیده شده و بازنمی‌گردد":"کتاب در این‌باره حکم روشنی نمی‌دهد")+". "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.ill){var sb2=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb2+" دربارهٔ بیماری: "+(TH.death?"نشانهٔ مرگ دیده می‌شود. ":"")+TH.ill+". "+ADV[0]+".";SAY.seg=null}
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
-    return sage+head+'<details><summary>جزئیات از کتاب ('+(TH?'فصل دزدی، ':'')+'هشت حکم و قاضی)</summary>'+o+ALGH+'</details>'}
+    return sage+head+'<details><summary>جزئیات از کتاب ('+(TH?(TH.nm?'فصل بیماری، ':'فصل دزدی، '):'')+'هشت حکم و قاضی)</summary>'+o+ALGH+'</details>'}
   var SFX=(function(){var ctx=null,mg=null;
     function on(){try{return localStorage.getItem("bgmOff")!=="1"}catch(e){return true}}
     function init(){if(ctx)return ctx;try{var C=window.AudioContext||window.webkitAudioContext;ctx=new C();mg=ctx.createGain();mg.gain.value=.55;mg.connect(ctx.destination)}catch(e){ctx=null}if(ctx&&ctx.state==="suspended")ctx.resume();return ctx}
