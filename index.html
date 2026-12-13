@@ -770,7 +770,24 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var txt="از فصل دزدی کتاب: "+y+" قاعده به سود یافتن و "+n+" قاعده به زیان";
     return {rows:R,y:y,n:n,dir:dir,txt:txt,sx:sxr,d7:DR[K(7)],d12:DR[K(12)],outc:outc,plc:plc};
   }
-  function illRules(h){
+  var TF=[];window.thiefStart=function(){TF=[];thiefFind(2)};
+  function thiefFind(r){
+    var box=document.getElementById("thiefBox");if(!box)return;
+    if(r)TF=[];
+    if(r===undefined&&TF.length<4){
+      var m=[];for(var i=0;i<4;i++){var f="";for(var j=0;j<4;j++)f+=Math.random()<.5?"1":"0";m.push(f)}
+      var f13=xor(xor(m[0],m[1]),xor(m[2],m[3]));
+      TF.push({f:f13,t:KIND[f13]==="s"});
+    }
+    var o='<p style="margin:0 0 6px"><b>پیدا کردن دزد در میان مظنونان (ص ۴۰۳)</b></p><p class="sub" style="margin:0 0 8px">کتاب می‌گوید: مظنونان را چهار بخش کن؛ برای هر بخش جدا نیت کن و رمل بینداز؛ هر بخش که شکل خانهٔ ۱۳ آن «ثابت» شد، دزد در همان بخش است.</p>';
+    for(var k=0;k<TF.length;k++){var q=TF[k];o+='<p style="margin:3px 0">بخش '+(k+1)+': شکل خانهٔ ۱۳ «'+(NAME[q.f]||"-")+'» ('+KN[KIND[q.f]]+') — '+(q.t?'<b>ثابت است: دزد در این بخش است</b>':'ثابت نیست')+'</p>'}
+    if(TF.length<4)o+='<p style="margin:8px 0 0"><button type="button" class="btn" id="thiefGo">'+(TF.length?'بخش '+(TF.length+1)+': نیت کن و بینداز':'بخش ۱: نیت کن و بینداز')+'</button></p><p class="sub" style="margin:6px 0 0">نیت هر بار: «دزد در بخش '+(TF.length+1)+' است یا نه»</p>';
+    else{var hit=TF.map(function(q,i){return q.t?i+1:0}).filter(Boolean);o+='<p style="margin:8px 0 0"><b>'+(hit.length===1?'دزد در بخش '+hit[0]+' است':hit.length?'بخش‌های '+hit.join(" و ")+' ثابت شدند؛ کتاب برای این حالت چیزی نمی‌گوید، دوباره بینداز':'هیچ بخشی ثابت نشد؛ کتاب برای این حالت چیزی نمی‌گوید، دوباره بینداز')+'</b></p><p style="margin:6px 0 0"><button type="button" class="btn" id="thiefRe">از نو</button></p>'}
+    box.innerHTML=o;
+    var g=document.getElementById("thiefGo");if(g)g.onclick=function(){thiefFind()};
+    var rr=document.getElementById("thiefRe");if(rr)rr.onclick=function(){thiefFind(1)};
+  }
+    function illRules(h){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
     var R=[],y=0,n=0;
     var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
@@ -1087,7 +1104,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL;
     if(TMs&&TM.t){var sb3=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb3+" دربارهٔ زمان: "+TM.t+" (نشانهٔ کتاب، نه حکم قطعی). "+ADV[0]+".";SAY.seg=null}
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
-    return sage+head+'<details><summary>جزئیات از کتاب ('+(TH?((TH.nm||'فصل دزدی')+'، '):'')+'هشت حکم و قاضی)</summary>'+o+(AW?'<h3 style="margin-top:12px">چرا غایب باز مانده (ص ۴۱۱)</h3><p style="font-size:12px">شکل خانهٔ ۷ ('+esc(NAME[h[6]]||"-")+') نخست در خانهٔ '+AW.rp+' تکرار شده؛ بنا بر کتاب: به سبب '+esc(AW.w)+' باز مانده است.</p>':'')+'<h3 style="margin-top:12px">زمان (ص ۴۱۵)</h3><p style="font-size:12px">'+esc(TM.txt)+'. این قاعده در کتاب با خوانش نه‌چندان روشن است؛ نشانه است، نه حکم.</p>'+ALGH+'</details>'}
+    return sage+head+(TH&&TH.sx?'<div class="note" id="thiefBox" style="margin:10px 0"><button type="button" class="btn" onclick="window.thiefStart()">پیدا کردن دزد در میان مظنونان (ص ۴۰۳)</button></div>':'')+'<details><summary>جزئیات از کتاب ('+(TH?((TH.nm||'فصل دزدی')+'، '):'')+'هشت حکم و قاضی)</summary>'+o+(AW?'<h3 style="margin-top:12px">چرا غایب باز مانده (ص ۴۱۱)</h3><p style="font-size:12px">شکل خانهٔ ۷ ('+esc(NAME[h[6]]||"-")+') نخست در خانهٔ '+AW.rp+' تکرار شده؛ بنا بر کتاب: به سبب '+esc(AW.w)+' باز مانده است.</p>':'')+'<h3 style="margin-top:12px">زمان (ص ۴۱۵)</h3><p style="font-size:12px">'+esc(TM.txt)+'. این قاعده در کتاب با خوانش نه‌چندان روشن است؛ نشانه است، نه حکم.</p>'+ALGH+'</details>'}
   var SFX=(function(){var ctx=null,mg=null;
     function on(){try{return localStorage.getItem("bgmOff")!=="1"}catch(e){return true}}
     function init(){if(ctx)return ctx;try{var C=window.AudioContext||window.webkitAudioContext;ctx=new C();mg=ctx.createGain();mg.gain.value=.55;mg.connect(ctx.destination)}catch(e){ctx=null}if(ctx&&ctx.state==="suspended")ctx.resume();return ctx}
