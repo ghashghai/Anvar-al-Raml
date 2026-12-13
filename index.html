@@ -779,9 +779,9 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
       var f13=xor(xor(m[0],m[1]),xor(m[2],m[3]));
       TF.push({f:f13,t:KIND[f13]==="s"});
     }
-    var o='<p style="margin:0 0 6px"><b>پیدا کردن دزد در میان مظنونان (ص ۴۰۳)</b></p><p class="sub" style="margin:0 0 8px">کتاب می‌گوید: مظنونان را چهار بخش کن؛ برای هر بخش جدا نیت کن و رمل بینداز؛ هر بخش که شکل خانهٔ ۱۳ آن «ثابت» شد، دزد در همان بخش است.</p>';
+    var o='<p style="margin:0 0 8px;font-size:21px;font-weight:900;color:inherit">پیدا کردن دزد در میان مظنونان <small style="font-size:12px;font-weight:400">(ص ۴۰۳)</small></p><p class="sub" style="margin:0 0 8px">کتاب می‌گوید: مظنونان را چهار بخش کن؛ برای هر بخش جدا نیت کن و رمل بینداز؛ هر بخش که شکل خانهٔ ۱۳ آن «ثابت» شد، دزد در همان بخش است.</p>';
     for(var k=0;k<TF.length;k++){var q=TF[k];o+='<p style="margin:3px 0">بخش '+(k+1)+': شکل خانهٔ ۱۳ «'+(NAME[q.f]||"-")+'» ('+KN[KIND[q.f]]+') — '+(q.t?'<b>ثابت است: دزد در این بخش است</b>':'ثابت نیست')+'</p>'}
-    if(TF.length<4)o+='<p style="margin:8px 0 0"><button type="button" class="btn" id="thiefGo">'+(TF.length?'بخش '+(TF.length+1)+': نیت کن و بینداز':'بخش ۱: نیت کن و بینداز')+'</button></p><p class="sub" style="margin:6px 0 0">نیت هر بار: «دزد در بخش '+(TF.length+1)+' است یا نه»</p>';
+    if(TF.length<4)o+='<p style="margin:8px 0 0"><button type="button" class="btn" id="thiefGo">'+(TF.length?'بخش '+(TF.length+1)+': نیت کن و بینداز':'بخش ۱: نیت کن و بینداز')+'</button></p><p style="margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#b3261e;color:#fff;font-size:18px;font-weight:900;line-height:1.7">نیت کن: «دزد در بخش '+(TF.length+1)+' است یا نه»</p>';
     else{var hit=TF.map(function(q,i){return q.t?i+1:0}).filter(Boolean);o+='<p style="margin:8px 0 0"><b>'+(hit.length===1?'دزد در بخش '+hit[0]+' است':hit.length?'بخش‌های '+hit.join(" و ")+' ثابت شدند؛ کتاب برای این حالت چیزی نمی‌گوید، دوباره بینداز':'هیچ بخشی ثابت نشد؛ کتاب برای این حالت چیزی نمی‌گوید، دوباره بینداز')+'</b></p><p style="margin:6px 0 0"><button type="button" class="btn" id="thiefRe">از نو</button></p>'}
     box.innerHTML=o;
     var g=document.getElementById("thiefGo");if(g)g.onclick=function(){thiefFind()};
