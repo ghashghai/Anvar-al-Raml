@@ -901,7 +901,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     }else add("خانهٔ ۷ (شریک): کلی","i",sd?"سعد در خانهٔ هفتم: شریک و کار نیک و بهره‌مند است":"نحس در خانهٔ هفتم: از شریک کاری راست نمی‌شود","ص ۱۰۶");
     if(!part){var lm=lookOf(h,7);if(lm)add("قیافهٔ همسر: شکل خانهٔ ۷ ("+lm.nm+")","i","توصیف کتاب برای «مردم» است و جنس را جدا نمی‌کند: "+lm.txt,"ص ۴۰۳");else add("قیافهٔ همسر (شکل خانهٔ ۷)","i","کتاب برای این شکل قیافه دارد، ولی هنوز خوانده و در برنامه گذاشته نشده است","ص ۴۰۳ و ۴۰۴")}
     var dir=y>n?"y":n>y?"n":null;
-    return {rows:R,y:y,n:n,dir:dir,nm:"فصل "+P,hd:"فصل خانهٔ هفتم کتاب ("+P+")",mr:P,mw:(!part?(tm.length?tm[0]:"")+(fm?(tm.length?"؛ ":"")+"وصلت "+fm:"")):""),txt:"از فصل "+P+" کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
+    return {rows:R,y:y,n:n,dir:dir,nm:"فصل "+P,hd:"فصل خانهٔ هفتم کتاب ("+P+")",mr:P,mw:(!part?(tm.length?tm[0]:"")+(fm?(tm.length?"؛ ":"")+"وصلت "+fm:""):""),txt:"از فصل "+P+" کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
   }
   function moneyRules(h){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
