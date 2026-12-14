@@ -866,9 +866,11 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,nm:"فصل سفر",hd:"فصل سفر کتاب (خانهٔ نهم)",jr:DJ[kp],jw:sea,txt:"از فصل سفر کتاب: "+y+" قاعده به سود سفر و "+n+" قاعده به زیان"};
   }
+  var ASX="m";try{ASX=localStorage.getItem("asx")==="f"?"f":"m"}catch(e){}
+  window.setAsx=function(v){ASX=v;try{localStorage.setItem("asx",v)}catch(e){}var d=THROWN;renderJudg();THROWN=d};
   function marryRules(h,part){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
-    var tm=[],fm="";
+    var tm=[],fm="",W=(ASX==="f"&&!part);
     var R=[],y=0,n=0;
     var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
     var k=K(7),sd=S(7),v,t,P=part?"شراکت":"ازدواج";
@@ -896,13 +898,14 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
       add("دوستی از کدام سو بیشتر است؟ (خانهٔ ۱ و ۷)","i",lv,"ص ۱۰۲");
       var lr=[3,5,9,11].filter(function(i){return h[i-1]===h[6]});
       if(lr.length)add("شکل خانهٔ ۷ در خانهٔ "+lr.join("، ")+" تکرار شده","i","خانه‌های محبت‌اند: نشانهٔ دوستی","ص ۱۰۲");
-      var TR=[["زن جوان",["0011","1011","1001","0100"]],["زنی که خواستگار قدیمی دارد",["1000","1100"]],["زن با چهرهٔ معمولی",["1110","1010","0010"]],["زن خوب و پاکیزه",["0011","0101","0111","0010"]],["زنی که خواستگار دارد",["1111","1101","1001","1011"]]];
+      if(W)add("پرسنده زن است: خانهٔ ۷ شوهر است","i","کتاب ویژگی‌های همسر (جوانی، بکارت، خانواده) را برای زنِ مورد نظر مرد نوشته و برای شوهرِ زنِ پرسنده قاعدهٔ جدا نیاورده؛ پس آن قاعده‌ها اینجا گذاشته نشد. قاعده‌های سازگاری و سعد و نحس برای هر دو یکی است","ص ۱۰۱ تا ۱۰۴");
+      var TR=W?[]:[["زن جوان",["0011","1011","1001","0100"]],["زنی که خواستگار قدیمی دارد",["1000","1100"]],["زن با چهرهٔ معمولی",["1110","1010","0010"]],["زن خوب و پاکیزه",["0011","0101","0111","0010"]],["زنی که خواستگار دارد",["1111","1101","1001","1011"]]];
       tm=TR.filter(function(r){return r[1].indexOf(h[6])>=0}).map(function(r){return r[0]});
-      add("ویژگی همسر از شکل خانهٔ ۷: "+NM(7),"i",tm.length?tm.join("؛ "):"در فهرست‌های کتاب نیامده","ص ۱۰۳ (از فهرست‌های کتاب)");
-      fm=["1000","0011"].indexOf(h[6])>=0?"با علما و قضات و اهل معرفت":["0101","1100"].indexOf(h[6])>=0?"با بازاریان":"";
-      add("با چه خانواده‌ای وصلت می‌شود؟ (شکل خانهٔ ۷)","i",fm?"وصلت "+fm:"در فهرست‌های کتاب نیامده","ص ۱۰۳ (زیرنویس کتاب)");
+      if(!W)add("ویژگی همسر از شکل خانهٔ ۷: "+NM(7),"i",tm.length?tm.join("؛ "):"در فهرست‌های کتاب نیامده","ص ۱۰۳ (از فهرست‌های کتاب)");
+      fm=W?"":["1000","0011"].indexOf(h[6])>=0?"با علما و قضات و اهل معرفت":["0101","1100"].indexOf(h[6])>=0?"با بازاریان":"";
+      if(!W)add("با چه خانواده‌ای وصلت می‌شود؟ (شکل خانهٔ ۷)","i",fm?"وصلت "+fm:"در فهرست‌های کتاب نیامده","ص ۱۰۳ (زیرنویس کتاب)");
       var vg=K(7)==="d"&&S(7)?"داخل و سعد: بکر است":K(7)==="x"?"خارج: بکر نیست":"از این راه روشن نیست";
-      add("بکارت (خانهٔ ۷)","i",vg+" (خوانش متوسط)","ص ۱۰۳ و ۱۰۴");
+      if(!W)add("بکارت (خانهٔ ۷)","i",vg+" (خوانش متوسط)","ص ۱۰۳ و ۱۰۴");
       add("روی و خوی همسر (خانهٔ ۷)","i",S(7)?"سعد در خانهٔ هفتم: خوب‌روی و خوش‌خلق است (خوانش متوسط)":"نحس در خانهٔ هفتم: خلاف این؛ بدخلق و ناخوش‌روی (خوانش متوسط)","ص ۱۰۴");
     }
     if(!part){
@@ -911,7 +914,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
       var fr=0;[4,3,2,8,12,13].some(function(i){if(h[i-1]===h[6]){fr=i;return true}return false});
       if(fr)add("شکل خانهٔ ۷ در خانهٔ "+fr+" تکرار شده","i",fr===4?"از خویشان پدر است":fr===3?"از خویشان مادر است":fr===2?"از زیردستان و آشنایان است":"بیگانه است","ص ۱۰۵");
     }else add("خانهٔ ۷ (شریک): کلی","i",sd?"سعد در خانهٔ هفتم: شریک و کار نیک و بهره‌مند است":"نحس در خانهٔ هفتم: از شریک کاری راست نمی‌شود","ص ۱۰۶");
-    if(!part){var lm=lookOf(h,7);if(lm)add("قیافهٔ همسر: شکل خانهٔ ۷ ("+lm.nm+")","i","توصیف کتاب برای «مردم» است و جنس را جدا نمی‌کند: "+lm.txt,"ص ۴۰۳");else add("قیافهٔ همسر (شکل خانهٔ ۷)","i","کتاب برای این شکل قیافه دارد، ولی هنوز خوانده و در برنامه گذاشته نشده است","ص ۴۰۳ و ۴۰۴")}
+    if(!part){var lm=lookOf(h,7);if(lm)add("قیافهٔ "+(W?"شوهر":"همسر")+": شکل خانهٔ ۷ ("+lm.nm+")","i","توصیف کتاب برای «مردم» است و جنس را جدا نمی‌کند: "+lm.txt,"ص ۴۰۳");else add("قیافهٔ همسر (شکل خانهٔ ۷)","i","کتاب برای این شکل قیافه دارد، ولی هنوز خوانده و در برنامه گذاشته نشده است","ص ۴۰۳ و ۴۰۴")}
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,nm:"فصل "+P,hd:"فصل خانهٔ هفتم کتاب ("+P+")",mr:P,mw:(!part?(tm.length?tm[0]:"")+(fm?(tm.length?"؛ ":"")+"وصلت "+fm:""):""),txt:"از فصل "+P+" کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
   }
@@ -1167,7 +1170,8 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL;
     if(TMs&&TM.t){var sb3=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb3+" دربارهٔ زمان: "+TM.t+" (نشانهٔ کتاب، نه حکم قطعی). "+ADV[0]+".";SAY.seg=null}
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
-    return sage+head+(TH&&TH.sx?'<div class="note" id="thiefBox" style="margin:10px 0"><button type="button" class="btn" onclick="window.thiefStart()">پیدا کردن دزد در میان مظنونان (ص ۴۰۳)</button></div>':'')+'<details><summary>جزئیات از کتاب ('+(TH?((TH.nm||'فصل دزدی')+'، '):'')+'هشت حکم و قاضی)</summary>'+o+(AW?'<h3 style="margin-top:12px">چرا غایب باز مانده (ص ۴۱۱)</h3><p style="font-size:12px">شکل خانهٔ ۷ ('+esc(NAME[h[6]]||"-")+') نخست در خانهٔ '+AW.rp+' تکرار شده؛ بنا بر کتاب: به سبب '+esc(AW.w)+' باز مانده است.</p>':'')+'<h3 style="margin-top:12px">زمان (ص ۴۱۵)</h3><p style="font-size:12px">'+esc(TM.txt)+'. این قاعده در کتاب با خوانش نه‌چندان روشن است؛ نشانه است، نه حکم.</p>'+ALGH+'</details>'}
+    var asxB=(TH&&TH.mr==="ازدواج")?'<div class="note" style="margin:8px 0"><b>پرسنده: </b><button type="button" class="btn" onclick="window.setAsx(\'m\')" style="'+(ASX!=="f"?"font-weight:900;outline:2px solid var(--accent)":"")+'">مرد</button> <button type="button" class="btn" onclick="window.setAsx(\'f\')" style="'+(ASX==="f"?"font-weight:900;outline:2px solid var(--accent)":"")+'">زن</button></div>':"";
+    return sage+asxB+head+(TH&&TH.sx?'<div class="note" id="thiefBox" style="margin:10px 0"><button type="button" class="btn" onclick="window.thiefStart()">پیدا کردن دزد در میان مظنونان (ص ۴۰۳)</button></div>':'')+'<details><summary>جزئیات از کتاب ('+(TH?((TH.nm||'فصل دزدی')+'، '):'')+'هشت حکم و قاضی)</summary>'+o+(AW?'<h3 style="margin-top:12px">چرا غایب باز مانده (ص ۴۱۱)</h3><p style="font-size:12px">شکل خانهٔ ۷ ('+esc(NAME[h[6]]||"-")+') نخست در خانهٔ '+AW.rp+' تکرار شده؛ بنا بر کتاب: به سبب '+esc(AW.w)+' باز مانده است.</p>':'')+'<h3 style="margin-top:12px">زمان (ص ۴۱۵)</h3><p style="font-size:12px">'+esc(TM.txt)+'. این قاعده در کتاب با خوانش نه‌چندان روشن است؛ نشانه است، نه حکم.</p>'+ALGH+'</details>'}
   var SFX=(function(){var ctx=null,mg=null;
     function on(){try{return localStorage.getItem("bgmOff")!=="1"}catch(e){return true}}
     function init(){if(ctx)return ctx;try{var C=window.AudioContext||window.webkitAudioContext;ctx=new C();mg=ctx.createGain();mg.gain.value=.55;mg.connect(ctx.destination)}catch(e){ctx=null}if(ctx&&ctx.state==="suspended")ctx.resume();return ctx}
