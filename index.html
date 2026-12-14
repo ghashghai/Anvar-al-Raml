@@ -442,7 +442,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     {h:2,t:"مال و روزی؛ پول، خرید و فروش، قرض",r:"فصل ۲ (ص ۶۲ تا ۶۶)"},
     {h:2,t:"هوا و باران؛ آیا باران می‌آید",r:"ص ۴۱۱",k:["باران","بارش","هوا","ابر","برف","خشکسالی","باد"]},
     {h:3,t:"برادران و خویشان؛ سفر کوتاه و نقل مکان",r:"فصل ۳"},
-    {h:4,t:"پدر، خانه و ملک؛ زمین، گنج، سرانجام کار",r:"فصل ۴"},
+    {h:4,t:"پدر، خانه و ملک؛ زمین، گنج، سرانجام کار",r:"فصل ۴؛ ص ۴۷۹"},
     {h:5,t:"فرزند و دلدار؛ بارداری، هدیه، خبر و نامه",r:"فصل ۵ (ص ۷۹ به بعد)"},
     {h:5,t:"پنهان‌کاری؛ آیا چیزی در دست یا نهان دارد",r:"ص ۳۹۱",k:["دست","پنهان","مخفی","مشت","دارد","نهان"]},
     {h:6,t:"بیماری؛ بیمار و پزشک",r:"فصل ۶ (ص ۸۷ تا ۱۰۰)",k:["بیمار","بیماری","رنجور","صحت","سلامت","سلامتی","مرض","طبیب","شفا"]},
@@ -1041,6 +1041,27 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else add("شکل خانهٔ ۷: "+nm,"i","در ص ۴۰۳ و ۴۰۴ توصیفی برای این شکل پیدا یا خوانده نشد","ص ۴۰۳ و ۴۰۴");
     return {rows:R,y:0,n:0,dir:null,alw:1,nm:"فصل قیافه",hd:"فصل قیافه و سن کتاب (شکل خانهٔ ۷)",txt:"",lk0:{nm:nm,lm:lm}};
   }
+  function fatherRules(h){
+    var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
+    var R=[],y=0,n=0;
+    var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
+    var k=K(4),sd=S(4),v,t;
+    if(k==="d"&&sd){v="y";t="سعدِ داخل: حال پدر و پایان کار پرسنده نیکوست، با اختیار و آسانی"}
+    else if(k==="d"){v="n";t="نحسِ داخل: حکم بر ضد سعد است؛ حال پدر و پایان کار نیک نیست"}
+    else if(k==="x"&&sd){v="u";t="سعدِ خارج: پدر با اختیار و آسانی از وطن بیرون می‌رود؛ سرا و ملک با اختیار فروخته می‌شود؛ پایان کار پرسنده نیک است و از پدر سود می‌برد، ولی دیرتر"}
+    else if(k==="x"){v="n";t="نحسِ خارج: حال پدر ناخوش است و ناگهان و بی‌اختیار از پرسنده دور می‌شود؛ سرا و ملک خراب می‌شود و چیزی بی‌اختیار از دست می‌رود"}
+    else if(k==="s"&&sd){v="y";t="سعدِ ثابت: حال پدر پایدار است و تا آخر عمر پرسنده نیک می‌ماند؛ سرا و ملک در دست او می‌ماند"}
+    else if(k==="s"){v="n";t="نحسِ ثابت: حال پدر و پایان کار پرسنده بد است؛ ملک و سرای پدر از راه خون و ترس، یا دعوا، یا بیم جان، از دست می‌رود و پدر با پرسنده بد است و سودی از او نیست"}
+    else if(sd){v="y";t="سعدِ منقلب: حال پدر و پرسنده و پایان عمر و ملک نیک است؛ گاه می‌خرد و گاه می‌فروشد و در یک جا نمی‌ماند"}
+    else{v="n";t="نحسِ منقلب: حکم بر ضد سعدِ منقلب است"}
+    add("خانهٔ ۴ (پدر، سرا و ملک): "+NM(4)+" ("+(sd?"سعد":"نحس")+"، "+KN[k]+")",v,t,"ص ۴۷۹");
+    add("زمان حال و گذشتهٔ پدر (خانهٔ ۳) و آینده (خانهٔ ۵)","i","حال و گذشتهٔ پدر از خانهٔ ۳ دیده می‌شود: "+NM(3)+" ("+(S(3)?"سعد":"نحس")+"، "+KN[K(3)]+"). آینده از خانهٔ ۵: "+NM(5)+" ("+(S(5)?"سعد":"نحس")+"، "+KN[K(5)]+")","ص ۴۷۹");
+    var rp=0;for(var i=1;i<=16;i++){if(i!==4&&h[i-1]===h[3]){rp=i;break}}
+    if(rp){var fr=(rp===5||rp===9)?"دوستی کامل":(rp===3||rp===11)?"نیم‌دوست":rp===10?"نیم‌دوست":rp===7?"دشمنی کامل":(rp===8)?"دوست نیست و از پدر سودی نیست":"";
+      add("شکل خانهٔ ۴ در خانهٔ "+rp+" تکرار شده","i",fr?"حال پدر یا مادر یا همسر نسبت به پرسنده: "+fr:"کتاب برای تکرار در این خانه حکمی نداده","ص ۴۷۹")}
+    var dir=y>n?"y":n>y?"n":null;
+    return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل پدر و ملک",hd:"فصل پدر، سرا و ملک کتاب (خانهٔ ۴)",fd:dir==="y"?"حال پدر و ملک نیکوست":dir==="n"?"حال پدر و ملک نیک نیست":"روشن نیست",fdk:"پدر و ملک",txt:"از فصل پدر و ملک کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
+  }
   function feudRules(h,en){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
     var R=[],y=0,n=0,say="";
@@ -1114,7 +1135,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^قیافه/.test(INTENTS[QI].t)?lookRules(h):/^پنهان‌کاری/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^قیافه/.test(INTENTS[QI].t)?lookRules(h):/^پدر/.test(INTENTS[QI].t)?fatherRules(h):/^پنهان‌کاری/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
