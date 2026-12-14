@@ -742,7 +742,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var j=0;for(var k=1;k<=16;k++){if(k!==i&&h[k-1]===f){j=k;break}}
     var g=j?(j%3===1?2:j%3===2?3:4):0,age=g&&L[g]?L[g]:0;
     if(LOOK2[f])return {nm:L[0],t:L[1],age:0,j:j,txt:"کتاب برای این شکل دو توصیف می‌دهد: «"+L[1]+"»، و «"+LOOK2[f]+"»"};
-    return {nm:L[0],t:L[1],age:age,j:j,txt:L[1]+(age?"؛ سنش حدود "+age+" سال است (شکل در خانهٔ "+j+" تکرار شده)":"")};
+    return {nm:L[0],t:L[1],age:age,j:j,txt:L[1]+(age?"؛ سنش حدود "+age+" سال است (شکل در خانهٔ "+j+" تکرار شده)":(L[2]||L[3]||L[4]?"":"؛ سن: کتاب برای این شکل عددی دارد، ولی رقم‌های چاپ خوانده نشد"))};
   }
   function theftRules(h){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
@@ -783,7 +783,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     if(NAME[h[7]]!=="اجتماع")add("نر یا ماده بودن خانهٔ ۸: "+NM(8),"i",(sx8==="نر"?"نر است: مرد":"ماده است: زن")+" (کتاب می‌گوید خانهٔ ۷ و ۸ را با هم ببین)","ص ۴۰۳");
     var lk=lookOf(h,7);
     if(lk)add("قیافهٔ دزد: شکل خانهٔ ۷ ("+lk.nm+")","i",lk.txt,"ص ۴۰۳");
-    else add("قیافهٔ دزد (شکل خانهٔ ۷)","i","کتاب برای این شکل قیافه دارد، ولی هنوز خوانده و در برنامه گذاشته نشده است","ص ۴۰۳ و ۴۰۴");
+    else add("قیافهٔ دزد (شکل خانهٔ ۷)","i","در ص ۴۰۳ و ۴۰۴ توصیفی برای این شکل پیدا یا خوانده نشد","ص ۴۰۳ و ۴۰۴");
     var cg=inn(1)&&inn(2)&&out(8),ng=out(1)&&out(2)&&inn(8);
     add("خانهٔ ۱ و ۲ و ۸: "+NM(1)+"، "+NM(2)+"، "+NM(8),cg?"y":ng?"n":"u",cg?"۱ و ۲ داخل و ۸ خارج: دزد را با کالا می‌گیرند":ng?"۱ و ۲ خارج و ۸ داخل (برعکس): دزد را با کالا نمی‌گیرند":"این حالت‌ها نیست؛ رأیی نیست","ص ۴۰۲");
     if(h[10]===h[6])add("شکل خانهٔ ۷ در خانهٔ ۱۱ تکرار شده","i","نشانهٔ خیر است","ص ۴۰۲");
@@ -916,7 +916,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
       var fr=0;[4,3,2,8,12,13].some(function(i){if(h[i-1]===h[6]){fr=i;return true}return false});
       if(fr)add("شکل خانهٔ ۷ در خانهٔ "+fr+" تکرار شده","i",fr===4?"از خویشان پدر است":fr===3?"از خویشان مادر است":fr===2?"از زیردستان و آشنایان است":"بیگانه است","ص ۱۰۵");
     }else add("خانهٔ ۷ (شریک): کلی","i",sd?"سعد در خانهٔ هفتم: شریک و کار نیک و بهره‌مند است":"نحس در خانهٔ هفتم: از شریک کاری راست نمی‌شود","ص ۱۰۶");
-    if(!part){var lm=lookOf(h,7);if(lm)add("قیافهٔ "+(W?"شوهر":"همسر")+": شکل خانهٔ ۷ ("+lm.nm+")","i","توصیف کتاب برای «مردم» است و جنس را جدا نمی‌کند: "+lm.txt,"ص ۴۰۳");else add("قیافهٔ همسر (شکل خانهٔ ۷)","i","کتاب برای این شکل قیافه دارد، ولی هنوز خوانده و در برنامه گذاشته نشده است","ص ۴۰۳ و ۴۰۴")}
+    if(!part){var lm=lookOf(h,7);if(lm)add("قیافهٔ "+(W?"شوهر":"همسر")+": شکل خانهٔ ۷ ("+lm.nm+")","i","توصیف کتاب برای «مردم» است و جنس را جدا نمی‌کند: "+lm.txt,"ص ۴۰۳");else add("قیافهٔ همسر (شکل خانهٔ ۷)","i","در ص ۴۰۳ و ۴۰۴ توصیفی برای این شکل پیدا یا خوانده نشد","ص ۴۰۳ و ۴۰۴")}
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,nm:"فصل "+P,hd:"فصل خانهٔ هفتم کتاب ("+P+")",mr:P,mw:(!part?(tm.length?tm[0]:"")+(fm?(tm.length?"؛ ":"")+"وصلت "+fm:""):""),txt:"از فصل "+P+" کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
   }
@@ -1038,7 +1038,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg})};
     if(lm){add("شکل خانهٔ ۷: "+lm.nm,"i",lm.t+(LOOK2[h[6]]?"؛ و: "+LOOK2[h[6]]:""),"ص ۴۰۳ و ۴۰۴");
       add("سن از جای تکرار شکل","i",lm.age?"شکل در خانهٔ "+lm.j+" تکرار شده؛ سنش حدود "+lm.age+" سال است"+(lm.j%3===1?" (خانهٔ تد)":lm.j%3===2?" (خانهٔ مایل)":" (خانهٔ زائل)"):lm.j?"شکل در خانهٔ "+lm.j+" تکرار شده، ولی کتاب برای این شکل سن ننوشته یا خوانده نشد":"شکل خانهٔ ۷ در خانهٔ دیگری تکرار نشده؛ سن از این راه روشن نیست","ص ۴۰۴")}
-    else add("شکل خانهٔ ۷: "+nm,"i","کتاب برای این شکل قیافه دارد، ولی هنوز خوانده و در برنامه گذاشته نشده است","ص ۴۰۳ و ۴۰۴");
+    else add("شکل خانهٔ ۷: "+nm,"i","در ص ۴۰۳ و ۴۰۴ توصیفی برای این شکل پیدا یا خوانده نشد","ص ۴۰۳ و ۴۰۴");
     return {rows:R,y:0,n:0,dir:null,alw:1,nm:"فصل قیافه",hd:"فصل قیافه و سن کتاب (شکل خانهٔ ۷)",txt:"",lk0:{nm:nm,lm:lm}};
   }
   function feudRules(h,en){
@@ -1180,9 +1180,9 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL;
     if(TMs&&TM.t){var sb3=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb3+" دربارهٔ زمان: "+TM.t+" (نشانهٔ کتاب، نه حکم قطعی). "+ADV[0]+".";SAY.seg=null}
     if(TH&&TH.lk0&&!SIL){var L0=TH.lk0,lm0=L0.lm;
-      var tx=lm0?"شکل خانهٔ هفتم «"+L0.nm+"» است. "+lm0.txt+".":"شکل خانهٔ هفتم «"+L0.nm+"» است؛ کتاب برای آن قیافه دارد ولی هنوز در برنامه گذاشته نشده.";
+      var tx=lm0?"شکل خانهٔ هفتم «"+L0.nm+"» است. "+lm0.txt+".":"شکل خانهٔ هفتم «"+L0.nm+"» است؛ در ص ۴۰۳ و ۴۰۴ توصیفی برای آن پیدا یا خوانده نشد.";
       SAY.s=tx;SAY.a=tx;SAY.b=tx;SAY.seg=null;
-      head='<div class="note" style="border:2px solid var(--accent)"><h3 style="margin:0;font-size:22px">«'+esc(L0.nm)+'»</h3><p style="margin:6px 0 0;font-size:15px;line-height:2">'+esc(lm0?lm0.txt:"کتاب برای این شکل قیافه دارد، ولی هنوز در برنامه گذاشته نشده.")+'</p><p class="sub" style="margin:6px 0 0">از شکل خانهٔ هفتم (ص ۴۰۳ و ۴۰۴). توصیف کتاب برای «مردم» است؛ حکم سعد و نحس ندارد.</p><p style="margin:8px 0 0"><button class="btn" id="sayA">🔊 بشنو</button></p><p class="sub" id="sayNote" style="margin:4px 0 0"></p></div>'}
+      head='<div class="note" style="border:2px solid var(--accent)"><h3 style="margin:0;font-size:22px">«'+esc(L0.nm)+'»</h3><p style="margin:6px 0 0;font-size:15px;line-height:2">'+esc(lm0?lm0.txt:"در ص ۴۰۳ و ۴۰۴ توصیفی برای این شکل پیدا یا خوانده نشد.")+'</p><p class="sub" style="margin:6px 0 0">از شکل خانهٔ هفتم (ص ۴۰۳ و ۴۰۴). توصیف کتاب برای «مردم» است؛ حکم سعد و نحس ندارد.</p><p style="margin:8px 0 0"><button class="btn" id="sayA">🔊 بشنو</button></p><p class="sub" id="sayNote" style="margin:4px 0 0"></p></div>'}
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
     var asxB=(TH&&TH.mr==="ازدواج")?'<div class="note" style="margin:8px 0"><b>پرسنده: </b><button type="button" class="btn" onclick="window.setAsx(\'m\')" style="'+(ASX!=="f"?"font-weight:900;outline:2px solid var(--accent)":"")+'">مرد</button> <button type="button" class="btn" onclick="window.setAsx(\'f\')" style="'+(ASX==="f"?"font-weight:900;outline:2px solid var(--accent)":"")+'">زن</button></div>':"";
     return sage+asxB+head+(TH&&TH.sx?'<div class="note" id="thiefBox" style="margin:10px 0"><button type="button" class="btn" onclick="window.thiefStart()">پیدا کردن دزد در میان مظنونان (ص ۴۰۳)</button></div>':'')+'<details><summary>جزئیات از کتاب ('+(TH?((TH.nm||'فصل دزدی')+'، '):'')+'هشت حکم و قاضی)</summary>'+o+(AW?'<h3 style="margin-top:12px">چرا غایب باز مانده (ص ۴۱۱)</h3><p style="font-size:12px">شکل خانهٔ ۷ ('+esc(NAME[h[6]]||"-")+') نخست در خانهٔ '+AW.rp+' تکرار شده؛ بنا بر کتاب: به سبب '+esc(AW.w)+' باز مانده است.</p>':'')+'<h3 style="margin-top:12px">زمان (ص ۴۱۵)</h3><p style="font-size:12px">'+esc(TM.txt)+'. این قاعده در کتاب با خوانش نه‌چندان روشن است؛ نشانه است، نه حکم.</p>'+ALGH+'</details>'}
