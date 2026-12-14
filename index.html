@@ -440,6 +440,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
   var INTENTS=[
     {h:1,t:"خودِ من؛ حال و جان خودم",r:"فصل ۱ مقالهٔ دوم"},
     {h:2,t:"مال و روزی؛ پول، خرید و فروش، قرض",r:"فصل ۲ (ص ۶۲ تا ۶۶)"},
+    {h:2,t:"هوا و باران؛ آیا باران می‌آید",r:"ص ۴۱۱",k:["باران","بارش","هوا","ابر","برف","خشکسالی","باد"]},
     {h:3,t:"برادران و خویشان؛ سفر کوتاه و نقل مکان",r:"فصل ۳"},
     {h:4,t:"پدر، خانه و ملک؛ زمین، گنج، سرانجام کار",r:"فصل ۴"},
     {h:5,t:"فرزند و دلدار؛ بارداری، هدیه، خبر و نامه",r:"فصل ۵ (ص ۷۹ به بعد)"},
@@ -682,7 +683,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
   function OLDF(t){return t.replace(/به (دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"ب$1").replace(/غایب/g,"غائب").replace(/فایده/g,"فائده").replace(/نیکویی/g,"نکویی").replace(/پادشاه/g,"بادشاه").replace(/ضایع/g,"ضائع")}
   function NEWF(t){return t.replace(/\bب(دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"به $1").replace(/غائب/g,"غایب").replace(/فائده/g,"فایده").replace(/نکوئی/g,"نیکویی").replace(/بادشاه/g,"پادشاه").replace(/ضائع/g,"ضایع")}
   function judgTopic(h){
-    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","پنهان‌کاری"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
+    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","پنهان‌کاری","هوا و باران"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
     var has=function(list,t){return list.indexOf(t)>=0},hasK=function(list,t){return list.some(function(k){return t===k||(k.length>=4&&t.indexOf(k)===0)})};
     T.forEach(function(t){
       var a=h[t[0]-1],b=h[t[1]-1],c=h[t[2]-1],ch=JUDG[c],e=ch&&ch[a+"|"+b],txt=e?OLDF(e.t.replace(/\[[^\]]*\]/g,"")):"";
@@ -1007,6 +1008,21 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,nm:"فصل پنهان‌کاری",alw:1,hd:"فصل پنهان‌کاری کتاب (خانهٔ ۵ و ۶)",fd:mn?"در دست بسیار است":"یکی است",fdk:"شمار",txt:"از فصل پنهان‌کاری کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
+  function rainRules(h){
+    var R=[],y=0,n=0;
+    var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
+    var EN=["آتش","هوا","آب","خاک"],c=[0,0,0,0];
+    h.forEach(function(f){for(var r=0;r<4;r++)if(f.charAt(r)==="1")c[r]++});
+    var mx=Math.max.apply(null,c),top=[];c.forEach(function(v,i){if(v===mx)top.push(i)});
+    var cs=EN.map(function(e,i){return e+" "+c[i]}).join("، ");
+    if(top.length>1)add("عنصر چیره در شانزده خانه ("+cs+")","u","چند عنصر برابرند؛ چیرگی روشن نیست","ص ۴۱۱");
+    else{var e=top[0];
+      add("عنصر چیره در شانزده خانه ("+cs+"): "+EN[e],e===2?"y":"n",e===2?"آب چیره است: دلیل بر آمدن باران":e===0?"آتش چیره است: هوا گرم است و باران نمی‌آید":e===1?"هوا چیره است: باد می‌وزد و باران نمی‌آید":"خاک چیره است: هوا خشک و سرد است و باران نمی‌آید","ص ۴۱۱")}
+    var k={d:0,x:0,m:0,s:0};h.forEach(function(f){k[KIND[f]]++});
+    add("ثابت یا منقلب بودن بیشتر شکل‌ها","i",k.s>k.m?"ثابت‌ها بیشترند: هوا یک‌حال می‌ماند":k.m>k.s?"منقلب‌ها بیشترند: هوا گوناگون و دگرگون می‌شود":"ثابت و منقلب برابرند","ص ۴۱۱");
+    var dir=y>n?"y":n>y?"n":null;
+    return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل هوا و باران",hd:"فصل هوا و باران کتاب (عنصر چیره)",fd:dir==="y"?"باران می‌آید":dir==="n"?"باران نمی‌آید":"روشن نیست",fdk:"باران",txt:"از فصل هوا و باران کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
+  }
   function feudRules(h,en){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
     var R=[],y=0,n=0,say="";
@@ -1080,7 +1096,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^پنهان‌کاری/.test(INTENTS[QI].t)?handRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^پنهان‌کاری/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
