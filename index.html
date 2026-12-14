@@ -1013,11 +1013,11 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var R=[],y=0,n=0;
     var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
     [12,7].forEach(function(i){var k=K(i);
-      add("خانهٔ "+i+(i===12?" (دشمن)":" (دوست)")+": "+NM(i)+" ("+KN[k]+")",k==="d"?"y":k==="x"?"n":"u",k==="d"?"داخل است: دلیل بر آمدن لشکر":k==="x"?"خارج است: دلالت بر آمدن نیست":k==="m"?"منقلب است: لشکر دودل است؛ گاهی می‌گویند می‌آییم و گاهی نمی‌آییم، و اگر عزم کنند از راه برمی‌گردند":"ثابت است: در جای خود ثابت‌اند و عزم آمدن دارند","ص ۳۹۱")});
+      add("خانهٔ "+i+(i===12?" (دشمن)":" (دوست)")+": "+NM(i)+" ("+KN[k]+")",k==="d"||k==="s"?"y":k==="x"?"n":"u",k==="d"?"داخل است: دلیل بر آمدن لشکر":k==="x"?"خارج است: دلالت بر آمدن نیست":k==="m"?"منقلب است: لشکر دودل است؛ گاهی می‌گویند می‌آییم و گاهی نمی‌آییم، و اگر عزم کنند از راه برمی‌گردند":"ثابت است: در جای خود ثابت‌اند و عزم آمدن دارند","ص ۳۹۱")});
     var a=K(12),b=K(7);
     if((a==="d")!==(b==="d")&&(a==="d"||b==="d")&&(a==="x"||b==="x"))add("خانهٔ ۱۲ و ۷ با هم","i","یکی دلیل آمدن و یکی دلیل نیامدن است: اتفاق نیست؛ میان لشکر بعضی عزم آمدن و بعضی عزم نیامدن دارند","ص ۳۹۱");
     var dir=y>n?"y":n>y?"n":null;
-    return {rows:R,y:y,n:n,dir:dir,nm:"فصل لشکر",hd:"فصل لشکر بیگانه کتاب (خانهٔ ۱۲ و ۷)",fd:dir==="y"?"لشکر می‌آید":dir==="n"?"لشکر نمی‌آید":"لشکر دودل است",fdk:"لشکر",txt:"از فصل لشکر کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
+    return {rows:R,y:y,n:n,dir:dir,nm:"فصل لشکر",alw:1,hd:"فصل لشکر بیگانه کتاب (خانهٔ ۱۲ و ۷)",fd:dir==="y"?"لشکر می‌آید":dir==="n"?"لشکر نمی‌آید":"لشکر دودل است",fdk:"لشکر",txt:"از فصل لشکر کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
   function feudRules(h,en){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
@@ -1121,7 +1121,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var conf=jam?"قطعی (میزان جماعت)":agreeF===true?"محکم":agreeF===false?"با احتیاط":"متوسط";
     if(!jam&&dc.c==="n"&&conf==="محکم"&&(fk==="y"||fk==="b"))conf="با احتیاط (روز نحس)";
     var ease=(fk==="y"||fk==="b")?(SAD9[na1]?" · با آسانی":" · با دشواری"):"";
-    var SIL=(!(TH&&TH.dir)&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0),HC=SIL?'var(--wait)':SC[fk],HT=SIL?'از جای دیگری نیت کن':((TH&&TH.dir&&Math.abs(TH.y-TH.n)===1&&(fk==='y'||fk==='n'))?'شاید '+SIMP[fk]:SIMP[fk]);
+    var SIL=(!(TH&&(TH.dir||TH.alw))&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0),HC=SIL?'var(--wait)':SC[fk],HT=SIL?'از جای دیگری نیت کن':((TH&&TH.dir&&Math.abs(TH.y-TH.n)===1&&(fk==='y'||fk==='n'))?'شاید '+SIMP[fk]:SIMP[fk]);
     var head='<div class="note" style="border:2px solid '+HC+'"><h3 style="margin:0;font-size:22px;color:'+HC+'">'+HT+'</h3><p style="margin:6px 0 0;font-size:13px">'+(SIL?'نیت تو مشکل دارد؛ در هشت حکم کتاب از این نیت سخنی نیامده. جواب قاضی (برای وارسی): '+SIMP[fk]:conf+ease+' — '+why)+'</p>'+(dc.l?'<p class="daychip c-'+dc.c+'">روز '+dc.nm+' · طالع '+esc(dc.f)+' ← '+dc.l+'</p>':'')+((!(TH&&TH.dir)&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0)?'<p class="silent-note" style="margin:8px 0 0;font-size:12.5px;line-height:1.9;border-top:1px dashed #8886;padding-top:6px"><b>نکته:</b> در هشت حکم کتاب از این نیت سخنی نیامده. در رمل همین سکوت خودش حکم است: نیت این پرسش درست نبوده. نیت خود را تغییر بده و از جای دیگری جویا شو. جواب قاضی را در جزئیات می‌بینی.</p>':'')+'</div>';
     SAY.a="نیت: "+INTENTS[QI].t+". جواب: "+SIMP[fk]+(dc.l?". روز "+dc.nm+": "+dc.l:"")+". "+conf+ease.replace(" · ","، ")+". "+why+".";
     SAY.b=SAY.a+" "+jt.rows.filter(function(r){return r.hits.length}).map(function(r){return "حکم "+r.name+": "+r.hits.join("؛ ")}).join(". ");
