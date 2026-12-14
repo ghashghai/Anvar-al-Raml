@@ -1005,7 +1005,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var mn=[5,6,9].filter(function(i){var k=K(i);return k==="x"||k==="m"}).length;
     add("یکی یا بسیار (خانهٔ ۵ و ۶ و ۹)","i",mn?"در این سه خانه شکل خارج یا منقلب هست: در دست بسیار است":"در این سه خانه خارج یا منقلب نیست: یکی است","ص ۳۹۱");
     var dir=y>n?"y":n>y?"n":null;
-    return {rows:R,y:y,n:n,dir:dir,nm:"فصل چیز در دست",hd:"فصل چیز در دست کتاب (خانهٔ ۵ و ۶)",fd:mn?"در دست بسیار است":"یکی است",fdk:"شمار",txt:"از فصل چیز در دست کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
+    return {rows:R,y:y,n:n,dir:dir,nm:"فصل چیز در دست",alw:1,hd:"فصل چیز در دست کتاب (خانهٔ ۵ و ۶)",fd:mn?"در دست بسیار است":"یکی است",fdk:"شمار",txt:"از فصل چیز در دست کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
   function feudRules(h,en){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
