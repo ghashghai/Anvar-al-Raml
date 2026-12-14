@@ -451,6 +451,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     {h:7,t:"شراکت؛ شریک",r:"فصل ۷ (ص ۱۰۰)",k:["شریک","شریکان","شرکت","همدلی"]},
     {h:7,t:"دعوا و دادخواهی؛ خصم و قاضی",r:"فصل ۷",k:["دعوی","خصومت","خصم","قاضی","داور","جنگ","حکام","حاکم"]},
     {h:7,t:"دزدی؛ مال دزدیده‌شده",r:"فصل ۷",k:["دزد","دزدی","سارق","دزدیده"]},
+    {h:7,t:"قیافه و سن؛ چهره و سال کسی که می‌پرسی",r:"ص ۴۰۳ و ۴۰۴",k:["قیافه","چهره","ظاهر","سن","سال","قد","رنگ"]},
     {h:7,t:"غایب؛ حال و خبر کسی که دور است",r:"فصل ۷؛ کتاب غایب را در چند خانه (۲، ۷، ۹) می‌بیند ص ۶۶ و ۶۷",k:["غائب","غایب","گریخته"]},
     {h:8,t:"ترس و خطر؛ مرگ، میراث، قرض",r:"فصل ۸ (ص ۱۱۷)"},
     {h:9,t:"سفر دور؛ علم و دین، خواب",r:"فصل ۹ (ص ۱۲۰)"},
@@ -683,7 +684,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
   function OLDF(t){return t.replace(/به (دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"ب$1").replace(/غایب/g,"غائب").replace(/فایده/g,"فائده").replace(/نیکویی/g,"نکویی").replace(/پادشاه/g,"بادشاه").replace(/ضایع/g,"ضائع")}
   function NEWF(t){return t.replace(/\bب(دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"به $1").replace(/غائب/g,"غایب").replace(/فائده/g,"فایده").replace(/نکوئی/g,"نیکویی").replace(/بادشاه/g,"پادشاه").replace(/ضائع/g,"ضایع")}
   function judgTopic(h){
-    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","پنهان‌کاری","هوا و باران"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
+    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","پنهان‌کاری","هوا و باران","قیافه و سن"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
     var has=function(list,t){return list.indexOf(t)>=0},hasK=function(list,t){return list.some(function(k){return t===k||(k.length>=4&&t.indexOf(k)===0)})};
     T.forEach(function(t){
       var a=h[t[0]-1],b=h[t[1]-1],c=h[t[2]-1],ch=JUDG[c],e=ch&&ch[a+"|"+b],txt=e?OLDF(e.t.replace(/\[[^\]]*\]/g,"")):"";
@@ -1031,6 +1032,14 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل هوا و باران",hd:"فصل هوا و باران کتاب (عنصر چیره)",fd:dir==="y"?"باران می‌آید":dir==="n"?"باران نمی‌آید":"روشن نیست",fdk:"باران",txt:"از فصل هوا و باران کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
+  function lookRules(h){
+    var R=[],lm=lookOf(h,7),nm=NAME[h[6]]||"-";
+    var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg})};
+    if(lm){add("شکل خانهٔ ۷: "+lm.nm,"i",lm.t+(LOOK2[h[6]]?"؛ و: "+LOOK2[h[6]]:""),"ص ۴۰۳ و ۴۰۴");
+      add("سن از جای تکرار شکل","i",lm.age?"شکل در خانهٔ "+lm.j+" تکرار شده؛ سنش حدود "+lm.age+" سال است"+(lm.j%3===1?" (خانهٔ تد)":lm.j%3===2?" (خانهٔ مایل)":" (خانهٔ زائل)"):lm.j?"شکل در خانهٔ "+lm.j+" تکرار شده، ولی کتاب برای این شکل سن ننوشته یا خوانده نشد":"شکل خانهٔ ۷ در خانهٔ دیگری تکرار نشده؛ سن از این راه روشن نیست","ص ۴۰۴")}
+    else add("شکل خانهٔ ۷: "+nm,"i","کتاب برای این شکل قیافه دارد، ولی هنوز خوانده و در برنامه گذاشته نشده است","ص ۴۰۳ و ۴۰۴");
+    return {rows:R,y:0,n:0,dir:null,alw:1,nm:"فصل قیافه",hd:"فصل قیافه و سن کتاب (شکل خانهٔ ۷)",txt:"",lk0:{nm:nm,lm:lm}};
+  }
   function feudRules(h,en){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
     var R=[],y=0,n=0,say="";
@@ -1104,7 +1113,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^پنهان‌کاری/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^قیافه/.test(INTENTS[QI].t)?lookRules(h):/^پنهان‌کاری/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
@@ -1169,6 +1178,10 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     if(TH&&TH.fd&&!SIL){var sb10=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb10+" دربارهٔ "+TH.fdk+": "+TH.fd+". "+ADV[0]+".";SAY.seg=null}
     var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL;
     if(TMs&&TM.t){var sb3=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb3+" دربارهٔ زمان: "+TM.t+" (نشانهٔ کتاب، نه حکم قطعی). "+ADV[0]+".";SAY.seg=null}
+    if(TH&&TH.lk0&&!SIL){var L0=TH.lk0,lm0=L0.lm;
+      var tx=lm0?"شکل خانهٔ هفتم «"+L0.nm+"» است. "+lm0.txt+".":"شکل خانهٔ هفتم «"+L0.nm+"» است؛ کتاب برای آن قیافه دارد ولی هنوز در برنامه گذاشته نشده.";
+      SAY.s=tx;SAY.a=tx;SAY.b=tx;SAY.seg=null;
+      head='<div class="note" style="border:2px solid var(--accent)"><h3 style="margin:0;font-size:22px">«'+esc(L0.nm)+'»</h3><p style="margin:6px 0 0;font-size:15px;line-height:2">'+esc(lm0?lm0.txt:"کتاب برای این شکل قیافه دارد، ولی هنوز در برنامه گذاشته نشده.")+'</p><p class="sub" style="margin:6px 0 0">از شکل خانهٔ هفتم (ص ۴۰۳ و ۴۰۴). توصیف کتاب برای «مردم» است؛ حکم سعد و نحس ندارد.</p><p style="margin:8px 0 0"><button class="btn" id="sayA">🔊 بشنو</button></p><p class="sub" id="sayNote" style="margin:4px 0 0"></p></div>'}
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
     var asxB=(TH&&TH.mr==="ازدواج")?'<div class="note" style="margin:8px 0"><b>پرسنده: </b><button type="button" class="btn" onclick="window.setAsx(\'m\')" style="'+(ASX!=="f"?"font-weight:900;outline:2px solid var(--accent)":"")+'">مرد</button> <button type="button" class="btn" onclick="window.setAsx(\'f\')" style="'+(ASX==="f"?"font-weight:900;outline:2px solid var(--accent)":"")+'">زن</button></div>':"";
     return sage+asxB+head+(TH&&TH.sx?'<div class="note" id="thiefBox" style="margin:10px 0"><button type="button" class="btn" onclick="window.thiefStart()">پیدا کردن دزد در میان مظنونان (ص ۴۰۳)</button></div>':'')+'<details><summary>جزئیات از کتاب ('+(TH?((TH.nm||'فصل دزدی')+'، '):'')+'هشت حکم و قاضی)</summary>'+o+(AW?'<h3 style="margin-top:12px">چرا غایب باز مانده (ص ۴۱۱)</h3><p style="font-size:12px">شکل خانهٔ ۷ ('+esc(NAME[h[6]]||"-")+') نخست در خانهٔ '+AW.rp+' تکرار شده؛ بنا بر کتاب: به سبب '+esc(AW.w)+' باز مانده است.</p>':'')+'<h3 style="margin-top:12px">زمان (ص ۴۱۵)</h3><p style="font-size:12px">'+esc(TM.txt)+'. این قاعده در کتاب با خوانش نه‌چندان روشن است؛ نشانه است، نه حکم.</p>'+ALGH+'</details>'}
