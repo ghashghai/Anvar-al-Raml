@@ -443,13 +443,13 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     {h:3,t:"برادران و خویشان؛ سفر کوتاه و نقل مکان",r:"فصل ۳"},
     {h:4,t:"پدر، خانه و ملک؛ زمین، گنج، سرانجام کار",r:"فصل ۴"},
     {h:5,t:"فرزند و دلدار؛ بارداری، هدیه، خبر و نامه",r:"فصل ۵ (ص ۷۹ به بعد)"},
+    {h:5,t:"چیز پنهان؛ آیا در دست یا نهان دارد",r:"ص ۳۹۱",k:["دست","پنهان","مخفی","مشت","دارد","نهان"]},
     {h:6,t:"بیماری؛ بیمار و پزشک",r:"فصل ۶ (ص ۸۷ تا ۱۰۰)",k:["بیمار","بیماری","رنجور","صحت","سلامت","سلامتی","مرض","طبیب","شفا"]},
     {h:6,t:"غلام و کنیز؛ بندگان و چهارپایان",r:"فصل ۶ (ص ۸۷ تا ۱۰۰)",k:["غلام","کنیز","بنده","بندگان","چارپا","چهارپا","حیوان","زیردستان"]},
     {h:7,t:"ازدواج؛ زن و شوهر",r:"فصل ۷ (ص ۱۰۱ و ۱۰۳)",k:["نکاح","تزویج","زن","زنان","شوهر","عروسی","همسر","دختر"]},
     {h:7,t:"شراکت؛ شریک",r:"فصل ۷ (ص ۱۰۰)",k:["شریک","شریکان","شرکت","همدلی"]},
     {h:7,t:"دعوا و دادخواهی؛ خصم و قاضی",r:"فصل ۷",k:["دعوی","خصومت","خصم","قاضی","داور","جنگ","حکام","حاکم"]},
     {h:7,t:"دزدی؛ مال دزدیده‌شده",r:"فصل ۷",k:["دزد","دزدی","سارق","دزدیده"]},
-    {h:5,t:"چیز در دست؛ آیا چیزی پنهان دارد",r:"ص ۳۹۱",k:["دست","پنهان","مخفی","مشت","دارد","نهان"]},
     {h:7,t:"غایب؛ حال و خبر کسی که دور است",r:"فصل ۷؛ کتاب غایب را در چند خانه (۲، ۷، ۹) می‌بیند ص ۶۶ و ۶۷",k:["غائب","غایب","گریخته"]},
     {h:8,t:"ترس و خطر؛ مرگ، میراث، قرض",r:"فصل ۸ (ص ۱۱۷)"},
     {h:9,t:"سفر دور؛ علم و دین، خواب",r:"فصل ۹ (ص ۱۲۰)"},
@@ -682,7 +682,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
   function OLDF(t){return t.replace(/به (دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"ب$1").replace(/غایب/g,"غائب").replace(/فایده/g,"فائده").replace(/نیکویی/g,"نکویی").replace(/پادشاه/g,"بادشاه").replace(/ضایع/g,"ضائع")}
   function NEWF(t){return t.replace(/\bب(دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"به $1").replace(/غائب/g,"غایب").replace(/فائده/g,"فایده").replace(/نکوئی/g,"نیکویی").replace(/بادشاه/g,"پادشاه").replace(/ضائع/g,"ضایع")}
   function judgTopic(h){
-    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","چیز در دست"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
+    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","چیز پنهان"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
     var has=function(list,t){return list.indexOf(t)>=0},hasK=function(list,t){return list.some(function(k){return t===k||(k.length>=4&&t.indexOf(k)===0)})};
     T.forEach(function(t){
       var a=h[t[0]-1],b=h[t[1]-1],c=h[t[2]-1],ch=JUDG[c],e=ch&&ch[a+"|"+b],txt=e?OLDF(e.t.replace(/\[[^\]]*\]/g,"")):"";
@@ -1005,7 +1005,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var mn=[5,6,9].filter(function(i){var k=K(i);return k==="x"||k==="m"}).length;
     add("یکی یا بسیار (خانهٔ ۵ و ۶ و ۹)","i",mn?"در این سه خانه شکل خارج یا منقلب هست: در دست بسیار است":"در این سه خانه خارج یا منقلب نیست: یکی است","ص ۳۹۱");
     var dir=y>n?"y":n>y?"n":null;
-    return {rows:R,y:y,n:n,dir:dir,nm:"فصل چیز در دست",alw:1,hd:"فصل چیز در دست کتاب (خانهٔ ۵ و ۶)",fd:mn?"در دست بسیار است":"یکی است",fdk:"شمار",txt:"از فصل چیز در دست کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
+    return {rows:R,y:y,n:n,dir:dir,nm:"فصل چیز پنهان",alw:1,hd:"فصل چیز پنهان کتاب (خانهٔ ۵ و ۶)",fd:mn?"در دست بسیار است":"یکی است",fdk:"شمار",txt:"از فصل چیز پنهان کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
   function feudRules(h,en){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
@@ -1080,7 +1080,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^چیز در دست/.test(INTENTS[QI].t)?handRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^چیز پنهان/.test(INTENTS[QI].t)?handRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
