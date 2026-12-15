@@ -448,6 +448,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     {h:5,t:"راستی سخن؛ آیا راست می‌گوید و دوست دارد",r:"ص ۴۸۳",k:["وعده","راست","دروغ","صادق","دوست‌دار","مهر","وفا"]},
     {h:6,t:"بیماری؛ بیمار و پزشک",r:"فصل ۶ (ص ۸۷ تا ۱۰۰)",k:["بیمار","بیماری","رنجور","صحت","سلامت","سلامتی","مرض","طبیب","شفا"]},
     {h:1,t:"بخت؛ بخت من از چه راهی است",r:"ص ۴۹۳",k:["بخت","اقبال","طالع","نصیب","روزی"]},
+    {h:2,t:"غله و نرخ؛ آیا غله فراخ و ارزان می‌شود",r:"ص ۴۹۵",k:["غله","گندم","نرخ","ارزانی","گرانی","قحط"]},
     {h:2,t:"امانت؛ آیا امانت می‌رسد و آیا امین است",r:"ص ۴۸۹",k:["امانت","امین","ودیعه","سپرده"]},
     {h:6,t:"سحر و جادو؛ آیا بر او سحر کرده‌اند",r:"ص ۴۸۶",k:["سحر","جادو","طلسم","جادوگری"]},
     {h:6,t:"غلام و کنیز؛ بندگان و چهارپایان",r:"فصل ۶ (ص ۸۷ تا ۱۰۰)",k:["غلام","کنیز","بنده","بندگان","چارپا","چهارپا","حیوان","زیردستان"]},
@@ -687,7 +688,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
   function OLDF(t){return t.replace(/به (دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"ب$1").replace(/غایب/g,"غائب").replace(/فایده/g,"فائده").replace(/نیکویی/g,"نکویی").replace(/پادشاه/g,"بادشاه").replace(/ضایع/g,"ضائع")}
   function NEWF(t){return t.replace(/\bب(دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"به $1").replace(/غائب/g,"غایب").replace(/فائده/g,"فایده").replace(/نکوئی/g,"نیکویی").replace(/بادشاه/g,"پادشاه").replace(/ضائع/g,"ضایع")}
   function judgTopic(h){
-    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","قدرت","بخت","امید و دوستان","غایب","امانت","سحر و جادو","هوا و باران","قیافه و سن"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
+    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","قدرت","بخت","غله","امید و دوستان","غایب","امانت","سحر و جادو","هوا و باران","قیافه و سن"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
     var has=function(list,t){return list.indexOf(t)>=0},hasK=function(list,t){return list.some(function(k){return t===k||(k.length>=4&&t.indexOf(k)===0)})};
     T.forEach(function(t){
       var a=h[t[0]-1],b=h[t[1]-1],c=h[t[2]-1],ch=JUDG[c],e=ch&&ch[a+"|"+b],txt=e?OLDF(e.t.replace(/\[[^\]]*\]/g,"")):"";
@@ -1052,6 +1053,10 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     if(S(1)&&S(10))add("خانهٔ ۱ و ۱۰ هر دو سعد","y","هیچ ترسی نیست","ص ۴۸۸");
     if(S(1)&&S(10)&&S(8)&&S(12))add("خانهٔ ۱ و ۱۰ و ۸ و ۱۲ همه سعد","y","هیچ ترس و بیمی نیست","ص ۴۸۸");
     else if(S(8)&&!(S(1)&&S(10)))add("خانهٔ ۸ سعد","i","ترس بسیار نیست","ص ۴۸۸");
+    if(!S(1)&&[5,6,8,12].some(function(q){return h[q-1]===h[0]}))add("اگر دربارهٔ وام می‌پرسی: شکل خانهٔ ۱ نحس و در این خانه‌ها تکرار شده","i","زحمت بسیار است و گزاردن وام دشوار","ص ۴۹۵");
+    if(S(6)||S(8))add("اگر دربارهٔ وام می‌پرسی: خانهٔ ۶ یا ۸ سعد","i","باکی نیست","ص ۴۹۵");
+    else add("اگر دربارهٔ وام می‌پرسی: خانهٔ ۶ و ۸ هر دو نحس","i","پایان کار نیک نیست و وام زود گزارده نمی‌شود","ص ۴۹۵");
+    if(h[5]==="0010")add("اگر دربارهٔ وام می‌پرسی: بیاض در خانهٔ ۶","i","وام می‌ماند و زود تمام نمی‌شود (اگر سندی نیست، باکی نیست)","ص ۴۹۵");
     var fd1=h[0];
     if(S(1)&&![5,10,11].some(function(q){return h[q-1]===fd1}))add("اگر دربارهٔ وام می‌پرسی: شکل خانهٔ ۱ سعد و در ۵ و ۱۰ و ۱۱ تکرار نشده","i","وام بی‌دردسر گزارده می‌شود","ص ۴۹۴");
     else if(S(1)&&[5,8,12].some(function(q){return h[q-1]===fd1}))add("اگر دربارهٔ وام می‌پرسی: شکل خانهٔ ۱ سعد ولی در ۵ یا ۸ یا ۱۲ تکرار شده","i","گزاردن وام با اندکی زحمت و کشمکش است","ص ۴۹۴");
@@ -1122,6 +1127,13 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     if(!found.length)R.push({t:"شکل خانهٔ ۱ ("+(NAME[h[0]]||"-")+") در خانه‌های ۲ تا ۱۲ تکرار نشده",v:"u",note:"کتاب برای این حالت راهی نمی‌گوید",pg:"ص ۴۹۳"});
     var dir=found.length?"y":null;if(dir)y=1;
     return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل بخت",hd:"فصل بخت کتاب (ص ۴۹۳)",fd:found.length?SRC[found[0]]:"روشن نیست",fdk:"راه بخت",txt:found.length?"بخت از "+found.map(function(q){return "خانهٔ "+q}).join(" و ")+" می‌آید":"از این راه راهی روشن نیست"};
+  }
+  function grainRules(h){
+    var c=[1,5,6,7,9,10].filter(function(i){return !!SAD9[h[i-1]]}).length,R=[];
+    var v=c===6?"y":c===0?"n":"u";
+    R.push({t:"شکل خانهٔ ۱ و ۵ و ۶ و ۷ و ۹ و ۱۰: "+c+" سعد از ۶",v:v,note:c===6?"همه سعدند: غله در این زمان بسیار فراخ و ارزان است":c===0?"هیچ‌کدام سعد نیست؛ نشانهٔ فراخی نیست":"چیزی سعد و چیزی نحس است: حال میانه است",pg:"ص ۴۹۵"});
+    R.push({t:"خانهٔ ۴ و ۵ (خانهٔ غله و مال): "+(NAME[h[3]]||"-")+" و "+(NAME[h[4]]||"-"),v:"i",note:(SAD9[h[3]]&&SAD9[h[4]])?"هر دو سعدند: غله فراخ است":"کتاب برای این حالت جداگانه حکمی نمی‌دهد",pg:"ص ۴۹۵"});
+    return {rows:R,y:v==="y"?1:0,n:v==="n"?1:0,dir:v==="y"?"y":v==="n"?"n":null,alw:1,nm:"فصل غله",hd:"فصل غله و نرخ کتاب (ص ۴۹۵)",fd:c===6?"فراخ و ارزان":c===0?"فراخی نیست":"میانه",fdk:"غله",txt:"از فصل غله کتاب: "+c+" سعد از شش خانهٔ غله"};
   }
   function handRules(h){
     var K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
@@ -1271,6 +1283,10 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
       add("خانهٔ ۱ و ۲ و ۹ در برابر ۷ و ۸ و ۱۲ (چیرگی؛ «قوت» را با سعد بودن سنجیده‌ام)",a>b?"y":a<b?"n":"u",a>b?"پرسنده (سؤال‌کننده) بر دشمن چیره می‌شود":a<b?"دشمن چیره می‌شود":"برابر؛ رأیی نیست","ص ۱۳۶");
       [12,7].forEach(function(i){var k=KIND[h[i-1]];
         add("اگر از لشکر بیگانه پرسند: خانهٔ "+i+(i===12?" (دشمن)":" (دوست)")+": "+NAME[h[i-1]]+" ("+KN[k]+")","i",k==="d"?"داخل است: دلیل بر آمدن لشکر":k==="x"?"خارج است: دلالت بر آمدن نیست":k==="m"?"منقلب است: لشکر دودل است؛ گاهی می‌گویند می‌آییم و گاهی نمی‌آییم، و اگر عزم کنند از راه برمی‌گردند":"ثابت است: در جای خود ثابت‌اند و عزم آمدن دارند","ص ۳۹۱")});
+      var f7=h[6],rp7=[1,2,3,4,5,6,8,9,10,11,12].filter(function(q){return h[q-1]===f7});
+      if((K0(7)==="d"||K0(7)==="s")&&!rp7.length)add("اگر دربارهٔ جاسوس می‌پرسی: شکل خانهٔ ۷ داخل یا ثابت و تکرار نشده","i","در شهر جاسوس هست","ص ۴۹۵");
+      else if(rp7.some(function(q){return q===8||q===9||q===12}))add("اگر دربارهٔ جاسوس می‌پرسی: شکل خانهٔ ۷ در ۸ یا ۹ یا ۱۲ تکرار شده","i","در شهر هست ولی دلش به سفر می‌رود","ص ۴۹۵");
+      if(rp7.indexOf(11)>=0)add("اگر دربارهٔ جاسوس می‌پرسی: شکل خانهٔ ۷ در ۱۱ تکرار شده","i",K0(7)==="d"?"داخل است: جاسوس گرفته می‌شود":K0(7)==="x"?"خارج است: گرفته نمی‌شود":"کتاب برای این حال حکمی نمی‌دهد","ص ۴۹۵");
       if(K0(12)==="x"&&K0(8)==="x")add("اگر دربارهٔ زندانی می‌پرسی: خانهٔ ۱۲ و ۸ هر دو خارج","y","زندانی زود به مراد می‌رسد و رها می‌شود","ص ۴۹۱");
       if((K0(12)==="d"||K0(12)==="s")&&(K0(8)==="d"||K0(8)==="s"))add("اگر دربارهٔ زندانی می‌پرسی: خانهٔ ۱۲ و ۸ هر دو داخل","n","زندانی در زندان می‌ماند و رهایی دیر است","ص ۴۹۲");
       add("اگر دربارهٔ چهارپای سواری می‌پرسی: شکل خانهٔ ۱۲ ("+NAME[h[11]]+")","i",SAD9[h[11]]?"سعد: چهارپا نیک است":"نحس: چهارپا عیب یا رنجوری دارد و پایانش نیک نیست","ص ۴۹۲");
@@ -1343,7 +1359,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^قیافه/.test(INTENTS[QI].t)?lookRules(h):/^راستی/.test(INTENTS[QI].t)?truthRules(h):/^فرزند/.test(INTENTS[QI].t)?childRules(h):/^برادران/.test(INTENTS[QI].t)?sibRules(h):/^پدر/.test(INTENTS[QI].t)?fatherRules(h):/^بخت/.test(INTENTS[QI].t)?luckRules(h):/^امید/.test(INTENTS[QI].t)?friendRules(h):/^غایب/.test(INTENTS[QI].t)?absRules(h):/^امانت/.test(INTENTS[QI].t)?amRules(h):/^سحر/.test(INTENTS[QI].t)?sorcRules(h):/^قدرت/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^قیافه/.test(INTENTS[QI].t)?lookRules(h):/^راستی/.test(INTENTS[QI].t)?truthRules(h):/^فرزند/.test(INTENTS[QI].t)?childRules(h):/^برادران/.test(INTENTS[QI].t)?sibRules(h):/^پدر/.test(INTENTS[QI].t)?fatherRules(h):/^غله/.test(INTENTS[QI].t)?grainRules(h):/^بخت/.test(INTENTS[QI].t)?luckRules(h):/^امید/.test(INTENTS[QI].t)?friendRules(h):/^غایب/.test(INTENTS[QI].t)?absRules(h):/^امانت/.test(INTENTS[QI].t)?amRules(h):/^سحر/.test(INTENTS[QI].t)?sorcRules(h):/^قدرت/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
