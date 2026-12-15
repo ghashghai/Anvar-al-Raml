@@ -686,7 +686,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
   function OLDF(t){return t.replace(/به (دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"ب$1").replace(/غایب/g,"غائب").replace(/فایده/g,"فائده").replace(/نیکویی/g,"نکویی").replace(/پادشاه/g,"بادشاه").replace(/ضایع/g,"ضائع")}
   function NEWF(t){return t.replace(/\bب(دست|سلامت|مراد|مقصود|دشواری|زودی)/g,"به $1").replace(/غائب/g,"غایب").replace(/فائده/g,"فایده").replace(/نکوئی/g,"نیکویی").replace(/بادشاه/g,"پادشاه").replace(/ضائع/g,"ضایع")}
   function judgTopic(h){
-    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","قدرت","غایب","امانت","سحر و جادو","هوا و باران","قیافه و سن"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
+    var T=[[1,2,9],[3,4,10],[5,6,11],[7,8,12],[9,10,13],[11,12,14],[13,14,15],[15,1,16]],kw=INTENTS[QI].k||TOPK[QH]||[],KWP=["بیماری","دعوا و دادخواهی","دزدی","ترس و خطر","دشمنان","قدرت","امید و دوستان","غایب","امانت","سحر و جادو","هوا و باران","قیافه و سن"].indexOf(INTENTS[QI].t.replace(/\s*\[[^\]]*\]/,"").split("؛")[0])<0,NEGP=["نبود","نیست","نباشد"],rows=[],tot={g:0,b:0,m:0,n:0,u:0};
     var has=function(list,t){return list.indexOf(t)>=0},hasK=function(list,t){return list.some(function(k){return t===k||(k.length>=4&&t.indexOf(k)===0)})};
     T.forEach(function(t){
       var a=h[t[0]-1],b=h[t[1]-1],c=h[t[2]-1],ch=JUDG[c],e=ch&&ch[a+"|"+b],txt=e?OLDF(e.t.replace(/\[[^\]]*\]/g,"")):"";
@@ -982,6 +982,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else if(!S(1)&&K(1)==="x"&&K(2)==="x"&&K(10)==="x"&&K(11)==="x")add("خانهٔ ۱ و ۲ و ۱۰ و ۱۱ همه خارج و نحس","n","چیزی از آن مال به دست نمی‌آید","ص ۴۸۰");
     add("مال دیگری: خانهٔ ۲ و ۸ (آیا آن شخص مال دارد؟)","i",(S(2)&&S(8)&&K(2)==="d"&&K(8)==="d")?"هر دو سعد و داخل: آن شخص مال دارد":(K(2)==="x"&&K(8)==="x"&&!S(2)&&!S(8))?"هر دو نحس و خارج: آن شخص مال ندارد":"از این راه روشن نیست","ص ۴۸۰");
     var k2=K(2);add("خرید یا فروش (خانهٔ ۲)","i",k2==="d"?"داخل: خریدن":k2==="x"?"خارج: فروختن":k2==="m"?"منقلب: هم خرید هم فروش؛ بسیار بنگر":"ثابت: نگه داشتن","ص ۶۵");
+    if(S(1)&&S(2)&&S(10))add("خانهٔ ۱ و ۲ و ۱۰ سعد (تجارت و معاش)","y","این تجارت و معاش نیک است","ص ۴۹۱");
     var bad=[6,12].some(function(i){return h[i-1]===h[7]});
     if(S(8)&&!bad)add("خانهٔ ۸ سعد و در خانهٔ بد (۶، ۱۲) تکرار نشده","y","زیان مال نیست","ص ۴۸۹");
     if([6,8,12].some(function(i){return h[i-1]==="0101"}))add("قبض الداخل در خانهٔ ۶ یا ۸ یا ۱۲","n","زیان مال هست","ص ۴۸۹");
@@ -1013,6 +1014,9 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     add("خانهٔ ۱۳ تا ۱۶ (آیا کار برمی‌آید؟)",cv,kk==="d"?"بیشترشان داخل: کار زود و آسان برمی‌آید":kk==="x"?"بیشترشان خارج: کار برنمی‌آید":kk==="s"?"بیشترشان ثابت: کار برمی‌آید ولی با دیر":kk==="m"?"بیشترشان منقلب: بخشی برمی‌آید و بخشی نه":"آمیخته؛ رأیی نیست","ص ۱۲۵");
     var b=S(1)&&S(10)?"y":!S(1)&&!S(10)?"n":"u";
     add("خانهٔ ۱ و ۱۰: "+NM(1)+" و "+NM(10),b,b==="y"?"هر دو سعد: این کار نیکوست":b==="n"?"هر دو نحس: کار را رها کن":"یکی سعد و یکی نحس؛ رأیی نیست","ص ۱۲۶");
+    if(S(10)&&S(1)&&S(11)&&(K(11)==="d"||K(11)==="s"))add("خانهٔ ۱۰ و ۱ و ۱۱ سعد (ولایت و عمل)","y","این عمل و مقام به دست می‌آید","ص ۴۹۱");
+    else if(K(11)==="x"&&K(1)==="d"&&K(10)==="d")add("خانهٔ ۱۱ خارج و خانهٔ ۱ و ۱۰ داخل (ولایت و عمل)","y","به دست می‌آید ولی در این شهر نه، در شهری دیگر","ص ۴۹۱");
+    else if(!S(11))add("خانهٔ ۱۱ نحس (ولایت و عمل)","n","برای آن مرد چیزی حاصل نمی‌شود","ص ۴۹۱");
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,nm:"فصل کار",hd:"فصل کار کتاب (خانهٔ دهم)",jb:t,txt:"از فصل کار کتاب: "+y+" قاعده به سود و "+n+" قاعده به زیان"};
   }
@@ -1084,6 +1088,21 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else add("شکل خانهٔ ۹ ("+NM(9)+"، "+KN[K(9)]+")","u","کتاب از این راه حکمی نمی‌دهد","ص ۴۹۰");
     var dir=y>n?"y":n>y?"n":null;
     return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل غایب",hd:"فصل غایب کتاب (خانهٔ ۹)",fd:rp&&K(9)==="d"?"زود برمی‌گردد":"روشن نیست",fdk:"بازگشت",txt:"از فصل غایب کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
+  }
+  function friendRules(h){
+    var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
+    var R=[],y=0,n=0;
+    var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
+    var f=h[0],good=S(1)&&K(1)==="d";
+    if(good&&h[10]===f)add("شکل خانهٔ ۱ سعد و داخل و در ۱۱ تکرار شده","y","این امید و دوستی حاصل می‌شود","ص ۴۹۱");
+    else if(S(1)&&h[9]===f)add("شکل خانهٔ ۱ سعد و در ۱۰ تکرار شده","y","حاصل می‌شود ولی درنگ می‌افتد","ص ۴۹۱");
+    else if(S(1)&&h[4]===f)add("شکل خانهٔ ۱ سعد و در ۵ تکرار شده","y","سرانجام حاصل می‌شود، با اندکی درنگ؛ پایانش نیک است","ص ۴۹۱");
+    else add("شکل خانهٔ ۱: "+NM(1)+" ("+(S(1)?"سعد":"نحس")+")","u","شرط روشن کتاب نیست","ص ۴۹۱");
+    var rest=[2,3,4,5,6,7,8,9,10,11,12].filter(function(i){return S(i)}).length;
+    if(S(1)&&rest>=8)add("بیشتر شکل‌های دیگر سعد‌اند","y","مراد زود حاصل می‌شود","ص ۴۹۱");
+    else if(!S(1)&&rest<=3)add("بیشتر شکل‌ها نحس‌اند","n","مراد حاصل نمی‌شود","ص ۴۹۱");
+    var dir=y>n?"y":n>y?"n":null;
+    return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل دوستی و امید",hd:"فصل امید و دوستی کتاب (ص ۴۹۱)",fd:dir==="y"?"نشانهٔ نیک دارد":dir==="n"?"نشانهٔ نیک ندارد":"روشن نیست",fdk:"امید و دوستی",txt:"از فصل امید و دوستی کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
   function handRules(h){
     var K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
@@ -1211,6 +1230,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل راستی سخن",hd:"فصل راستی سخن و دوستی کتاب (خانهٔ ۵)",fd:dir==="y"?"سخنش راست است":dir==="n"?"سخنش راست نیست":"درستی سخن کم است",fdk:"سخن او",txt:"از فصل راستی سخن کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
   function feudRules(h,en){
+    var K0=function(i){return KIND[h[i-1]]};
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
     var R=[],y=0,n=0,say="";
     var add=function(t,v,note,pg){R.push({t:t,v:v,note:note,pg:pg});if(v==="y")y++;else if(v==="n")n++};
@@ -1229,6 +1249,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
       add("خانهٔ ۱ و ۲ و ۹ در برابر ۷ و ۸ و ۱۲ (چیرگی؛ «قوت» را با سعد بودن سنجیده‌ام)",a>b?"y":a<b?"n":"u",a>b?"پرسنده (سؤال‌کننده) بر دشمن چیره می‌شود":a<b?"دشمن چیره می‌شود":"برابر؛ رأیی نیست","ص ۱۳۶");
       [12,7].forEach(function(i){var k=KIND[h[i-1]];
         add("اگر از لشکر بیگانه پرسند: خانهٔ "+i+(i===12?" (دشمن)":" (دوست)")+": "+NAME[h[i-1]]+" ("+KN[k]+")","i",k==="d"?"داخل است: دلیل بر آمدن لشکر":k==="x"?"خارج است: دلالت بر آمدن نیست":k==="m"?"منقلب است: لشکر دودل است؛ گاهی می‌گویند می‌آییم و گاهی نمی‌آییم، و اگر عزم کنند از راه برمی‌گردند":"ثابت است: در جای خود ثابت‌اند و عزم آمدن دارند","ص ۳۹۱")});
+      if(K0(12)==="x"&&K0(8)==="x")add("اگر دربارهٔ زندانی می‌پرسی: خانهٔ ۱۲ و ۸ هر دو خارج","y","زندانی زود به مراد می‌رسد و رها می‌شود","ص ۴۹۱");
       var rp=0;[1,2,3,4].some(function(i){if(h[i-1]===h[11]){rp=i;return true}return false});
       if(rp)add("شکل خانهٔ ۱۲ در خانهٔ "+rp+" تکرار شده","i",rp===1?"سبب دشمنی از خودِ پرسنده (سؤال‌کننده) است":rp===2?"سبب دشمنی مال و معاش است":rp===3?"سبب دشمنی خویشان و نقل و حرکت است":"سبب دشمنی خانه و ملک است","ص ۱۳۶");
     }else{
@@ -1239,6 +1260,10 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
       if(S(5)&&true)add("خانهٔ ۵ سعد (عاقبت من و او)","i","جنگ هست ولی پایان آن صلح می‌شود","ص ۴۸۲");
       else add("خانهٔ ۵ نحس (عاقبت من و او)","n","صلح نمی‌شود و میان ایشان پیوسته جنگ است","ص ۴۸۲");
       if(S(1)&&S(8))add("خانهٔ ۱ و ۸ سعد (عاقبت من و او)","y","میان ایشان دوستی تمام است","ص ۴۸۲");
+      var k10=KIND[h[9]];
+      if(k10==="x")add("اگر دربارهٔ دعوی می‌پرسی: خانهٔ ۱۰ خارج","n","دعوی ثابت نمی‌شود","ص ۴۹۱");
+      else if([6,8,12].some(function(i){return h[i-1]===h[9]}))add("خانهٔ ۱۰ داخل ولی در ۶ یا ۸ یا ۱۲ تکرار شده","i","دعوی همه حاصل نمی‌شود؛ نیمه یا کمتر از آن به دست می‌آید","ص ۴۹۱");
+      else if(k10==="d"||k10==="s")add("اگر دربارهٔ دعوی می‌پرسی: خانهٔ ۱۰ داخل","y","دعوی ثابت می‌شود","ص ۴۹۱");
       var c3=[1,7,15].filter(S).length;
       add("غالب و مغلوب: خانهٔ ۱ (پرسنده، یعنی سؤال‌کننده)، ۷ (حریف) و ۱۵ (قاضی)؛ "+c3+" سعد از ۳",c3===3?"y":c3===0?"n":"u",c3===3?"هر سه سعد است: پرسنده (سؤال‌کننده) مظفر و منصور می‌شود":c3===0?"هر سه نحس است: حریف چیره می‌شود":c3===2?"دو سعد و یک نحس: صلح می‌شود، ولی حریف ناتوان است":"یک سعد و دو نحس: صلح می‌شود، ولی پرسنده (سؤال‌کننده) ناتوان است","ص ۳۹۰");
       say=s1&&!s7?"چیرگی با پرسنده (سؤال‌کننده) است":!s1&&s7?"چیرگی با حریف است":"چیرگی روشن نیست";
@@ -1287,7 +1312,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     else V.push(["هشت مثلث (حکم‌ها)","برابر","بدون رأی",tn,"ص ۲۱۰"]);
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
-    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^قیافه/.test(INTENTS[QI].t)?lookRules(h):/^راستی/.test(INTENTS[QI].t)?truthRules(h):/^فرزند/.test(INTENTS[QI].t)?childRules(h):/^برادران/.test(INTENTS[QI].t)?sibRules(h):/^پدر/.test(INTENTS[QI].t)?fatherRules(h):/^غایب/.test(INTENTS[QI].t)?absRules(h):/^امانت/.test(INTENTS[QI].t)?amRules(h):/^سحر/.test(INTENTS[QI].t)?sorcRules(h):/^قدرت/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^قیافه/.test(INTENTS[QI].t)?lookRules(h):/^راستی/.test(INTENTS[QI].t)?truthRules(h):/^فرزند/.test(INTENTS[QI].t)?childRules(h):/^برادران/.test(INTENTS[QI].t)?sibRules(h):/^پدر/.test(INTENTS[QI].t)?fatherRules(h):/^امید/.test(INTENTS[QI].t)?friendRules(h):/^غایب/.test(INTENTS[QI].t)?absRules(h):/^امانت/.test(INTENTS[QI].t)?amRules(h):/^سحر/.test(INTENTS[QI].t)?sorcRules(h):/^قدرت/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
