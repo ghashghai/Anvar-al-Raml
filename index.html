@@ -463,6 +463,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     {h:11,t:"امید و دوستان؛ معشوق",r:"فصل ۱۱ (ص ۱۳۳)"},
     {h:12,t:"دشمنان؛ چهارپایان بزرگ، زندانی",r:"فصل ۱۲ (ص ۱۳۵)؛ لشکر بیگانه ص ۳۹۱",k:["لشکر","سپاه","هجوم","حمله","دشمن","دشمنان"]}];
 
+  INTENTS=INTENTS.map(function(x,i){return {x:x,i:i}}).sort(function(a,b){return a.x.h-b.x.h||a.i-b.i}).map(function(o){return o.x});
   var HORD=["","اول","دوم","سوم","چهارم","پنجم","ششم","هفتم","هشتم","نهم","دهم","یازدهم","دوازدهم"],HRT=["","نفس","مال","نقل و حرکت","پدر و منزل","فرزند","بیماری و بندگی","ضدِ طالع","ترس و مرگ","علم و دین","پادشاه و جاه","امید و سعادت","دشمنان"];
   var D=null,THROWN=false;
   function build(){
