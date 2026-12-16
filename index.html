@@ -1081,7 +1081,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var ty={x:"آتشی: سحر را بر آتش و آهن کرده‌اند",m:"بادی: سحر را بر نوشته و طلسم کرده‌اند",s:"آبی: سحر را در آب پنهان کرده‌اند",d:"خاکی: سحر را زیر خاک پنهان کرده‌اند (سحر سخت است)"};
     add("اگر سحر شده باشد، با چه ساخته‌اند؟ (عنصر خانهٔ ۶: "+KN[k]+")","i",ty[k],"ص ۴۸۶");
     var dir=y>n?"y":n>y?"n":null;
-    return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل سحر",hd:"فصل سحر کتاب (خانهٔ ۶)",fd:rep6?"نشانهٔ سحر هست":"نشانهٔ روشنی نیست",fdk:"سحر",txt:"از فصل سحر کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
+    return {rows:R,y:y,n:n,dir:dir,alw:1,nyn:1,nm:"فصل سحر",hd:"فصل سحر کتاب (خانهٔ ۶)",fd:rep6?"نشانهٔ سحر هست":"نشانهٔ روشنی نیست",fdk:"سحر",txt:"از فصل سحر کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
   function amRules(h){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
@@ -1127,14 +1127,14 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     for(var i=2;i<=12;i++){if(h[i-1]===h[0]){found.push(i);R.push({t:"شکل خانهٔ ۱ ("+(NAME[h[0]]||"-")+") در خانهٔ "+i+" تکرار شده",v:"i",note:"بختت "+SRC[i],pg:"ص ۴۹۳"})}}
     if(!found.length)R.push({t:"شکل خانهٔ ۱ ("+(NAME[h[0]]||"-")+") در خانه‌های ۲ تا ۱۲ تکرار نشده",v:"u",note:"کتاب برای این حالت راهی نمی‌گوید",pg:"ص ۴۹۳"});
     var dir=found.length?"y":null;if(dir)y=1;
-    return {rows:R,y:y,n:n,dir:dir,alw:1,nm:"فصل بخت",hd:"فصل بخت کتاب (ص ۴۹۳)",fd:found.length?SRC[found[0]]:"روشن نیست",fdk:"راه بخت",txt:found.length?"بخت از "+found.map(function(q){return "خانهٔ "+q}).join(" و ")+" می‌آید":"از این راه راهی روشن نیست"};
+    return {rows:R,y:y,n:n,dir:dir,alw:1,nyn:1,nm:"فصل بخت",hd:"فصل بخت کتاب (ص ۴۹۳)",fd:found.length?SRC[found[0]]:"روشن نیست",fdk:"راه بخت",txt:found.length?"بخت از "+found.map(function(q){return "خانهٔ "+q}).join(" و ")+" می‌آید":"از این راه راهی روشن نیست"};
   }
   function grainRules(h){
     var c=[1,5,6,7,9,10].filter(function(i){return !!SAD9[h[i-1]]}).length,R=[];
     var v=c===6?"y":c===0?"n":"u";
     R.push({t:"شکل خانهٔ ۱ و ۵ و ۶ و ۷ و ۹ و ۱۰: "+c+" سعد از ۶",v:v,note:c===6?"همه سعدند: غله در این زمان بسیار فراخ و ارزان است":c===0?"هیچ‌کدام سعد نیست؛ نشانهٔ فراخی نیست":"چیزی سعد و چیزی نحس است: حال میانه است",pg:"ص ۴۹۵"});
     R.push({t:"خانهٔ ۴ و ۵ (خانهٔ غله و مال): "+(NAME[h[3]]||"-")+" و "+(NAME[h[4]]||"-"),v:"i",note:(SAD9[h[3]]&&SAD9[h[4]])?"هر دو سعدند: غله فراخ است":"کتاب برای این حالت جداگانه حکمی نمی‌دهد",pg:"ص ۴۹۵"});
-    return {rows:R,y:v==="y"?1:0,n:v==="n"?1:0,dir:v==="y"?"y":v==="n"?"n":null,alw:1,nm:"فصل غله",hd:"فصل غله و نرخ کتاب (ص ۴۹۵)",fd:c===6?"فراخ و ارزان":c===0?"فراخی نیست":"میانه",fdk:"غله",txt:"از فصل غله کتاب: "+c+" سعد از شش خانهٔ غله"};
+    return {rows:R,y:v==="y"?1:0,n:v==="n"?1:0,dir:v==="y"?"y":v==="n"?"n":null,alw:1,nyn:1,nm:"فصل غله",hd:"فصل غله و نرخ کتاب (ص ۴۹۵)",fd:c===6?"فراخ و ارزان":c===0?"فراخی نیست":"میانه",fdk:"غله",txt:"از فصل غله کتاب: "+c+" سعد از شش خانهٔ غله"};
   }
   function handRules(h){
     var K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
@@ -1404,7 +1404,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var conf=jam?"قطعی (میزان جماعت)":agreeF===true?"محکم":agreeF===false?"با احتیاط":"متوسط";
     if(!jam&&dc.c==="n"&&conf==="محکم"&&(fk==="y"||fk==="b"))conf="با احتیاط (روز نحس)";
     var ease=(fk==="y"||fk==="b")?(SAD9[na1]?" · با آسانی":" · با دشواری"):"";
-    var SIL=(!(TH&&(TH.dir||(TH.alw&&!/روشن/.test(TH.fd||""))))&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0),NOD=!SIL&&!!(TH&&TH.alw&&!TH.dir),HC=(SIL||NOD)?'var(--wait)':SC[fk],HT=SIL?'از جای دیگری نیت کن':((TH&&TH.dir&&Math.abs(TH.y-TH.n)===1&&(fk==='y'||fk==='n'))?'شاید '+SIMP[fk]:SIMP[fk]);
+    var SIL=(!(TH&&(TH.dir||(TH.alw&&!/روشن/.test(TH.fd||""))))&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0),NOD=!SIL&&!!(TH&&TH.alw&&(!TH.dir||TH.nyn)),HC=(SIL||NOD)?'var(--wait)':SC[fk],HT=SIL?'از جای دیگری نیت کن':((TH&&TH.dir&&Math.abs(TH.y-TH.n)===1&&(fk==='y'||fk==='n'))?'شاید '+SIMP[fk]:SIMP[fk]);
     if(NOD)HT=TH.fdk+": "+TH.fd;
     var head='<div class="note" style="border:2px solid '+HC+'"><h3 style="margin:0;font-size:22px;color:'+HC+'">'+HT+'</h3><p style="margin:6px 0 0;font-size:13px">'+(SIL?'نیت تو مشکل دارد؛ در هشت حکم کتاب از این نیت سخنی نیامده.'+(TH&&TH.alw?'':' جواب قاضی (برای وارسی): '+SIMP[fk]):(NOD?esc(TH.txt):conf+ease+' — '+why))+'</p>'+(dc.l?'<p class="daychip c-'+dc.c+'">روز '+dc.nm+' · طالع '+esc(dc.f)+' ← '+dc.l+'</p>':'')+((!(TH&&TH.dir)&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0)?'<p class="silent-note" style="margin:8px 0 0;font-size:12.5px;line-height:1.9;border-top:1px dashed #8886;padding-top:6px"><b>نکته:</b> در هشت حکم کتاب از این نیت سخنی نیامده. در رمل همین سکوت خودش حکم است: نیت این پرسش درست نبوده. نیت خود را تغییر بده و از جای دیگری جویا شو. جواب قاضی را در جزئیات می‌بینی.</p>':'')+'</div>';
     SAY.a="نیت: "+INTENTS[QI].t+". جواب: "+SIMP[fk]+(dc.l?". روز "+dc.nm+": "+dc.l:"")+". "+conf+ease.replace(" · ","، ")+". "+why+".";
@@ -1423,7 +1423,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var mixTop=jt.tot.m>0&&jt.tot.m>=jt.tot.g&&jt.tot.m>=jt.tot.b,strongNeg=fk==="n"&&(jam||agreeF===true)&&(dc.c==="n"||jt.tot.b>=3),isEasy=!!SAD9[na1];
     var ADV=strongNeg?["احتیاط دوچندان","ad"]:(fk==="y"&&jt.tot.g>=5&&dc.c==="s")?["شتاب کن","ab"]:(fk==="n"&&jt.tot.m>0)?["آرامش خود را حفظ کن","ar"]:mixTop?["خیلی آهسته و با احتیاط","as"]:fk==="n"?["با احتیاط عمل کن","ah"]:fk==="w"?["تعجیل مکن","at"]:!isEasy?["تعجیل مکن","at"]:(fk==="y"&&dc.c!=="n")?["شتاب کن","ab"]:["با احتیاط عمل کن","ah"];
     if(SIL)ADV=["نیت را عوض کن","ai"];
-    if(NOD)ADV=["با احتیاط عمل کن","ah"];
+    if(NOD)ADV=/روشن/.test(TH.fd||"")?["نیت را عوض کن","ai"]:["با احتیاط عمل کن","ah"];
     SAY.s=(REUSE?"این همان طاسِ پیشین است که از سوی دیگر خوانده شد؛ طاس یک بار می‌افتد و هر دو سوی پرسش را پاسخ می‌دهد. ":"")+OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. "+SLV[fk][(sd>>1)%3]+es+" "+cf+dl+" "+ADV[0]+".";
     var advNeg=!(fk==="y"&&(ADV[1]==="ab"||ADV[1]==="ah"));SAY.vk=fk;SAY.vt={y:"آری، می‌شود",n:"خیر، نمی‌شود",w:"می‌شود، اما دیر",b:"می‌شود، ولی نمی‌ماند"}[fk];
     SAY.seg=(REUSE?["r0"]:[]).concat(["o"+OPK+(sd%3+1),"i"+(QI+1<10?"0":"")+(QI+1),fk+((sd>>1)%3+1)],(fk==="y"||fk==="b")?[SAD9[na1]?"e1":"e2"]:[],jam?["c1"]:agreeF===true?["c2"]:[],dc.c?["d"+({s:1,m:2,n:3}[dc.c])]:[],[ADV[1]]);
