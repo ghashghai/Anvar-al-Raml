@@ -1388,6 +1388,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     if(dc.l)V.push(["روز "+dc.nm+" و شکل طالع: "+dc.f,dc.l,"بدون رأی","فقط بر میزان اطمینان اثر دارد؛ جدول روزها","ص ۳۵۶"]);
     var jt=judgTopic(h),jv=jt.tot.g>jt.tot.b?"g":jt.tot.b>jt.tot.g?"b":(jt.tot.g+jt.tot.b?"m":"n");
     var jdir=jv==="g"?"y":jv==="b"?"n":jv==="m"?"w":null,jdir8=jdir,TH=/^دزدی/.test(INTENTS[QI].t)?theftRules(h):/^غلام/.test(INTENTS[QI].t)?slaveRules(h):/^بیماری/.test(INTENTS[QI].t)?illRules(h):/^سفر دور/.test(INTENTS[QI].t)?journeyRules(h):/^دعوا/.test(INTENTS[QI].t)?feudRules(h,0):/^دشمنان/.test(INTENTS[QI].t)?feudRules(h,1):/^قیافه/.test(INTENTS[QI].t)?lookRules(h):/^راستی/.test(INTENTS[QI].t)?truthRules(h):/^فرزند/.test(INTENTS[QI].t)?childRules(h):/^برادران/.test(INTENTS[QI].t)?sibRules(h):/^پدر/.test(INTENTS[QI].t)?fatherRules(h):/^غله/.test(INTENTS[QI].t)?grainRules(h):/^بخت/.test(INTENTS[QI].t)?luckRules(h):/^امید/.test(INTENTS[QI].t)?friendRules(h):/^غایب/.test(INTENTS[QI].t)?absRules(h):/^امانت/.test(INTENTS[QI].t)?amRules(h):/^سحر/.test(INTENTS[QI].t)?sorcRules(h):/^قدرت/.test(INTENTS[QI].t)?handRules(h):/^هوا و باران/.test(INTENTS[QI].t)?rainRules(h):/^ترس/.test(INTENTS[QI].t)?fearRules(h):/^شغل/.test(INTENTS[QI].t)?jobRules(h):/^مال و روزی/.test(INTENTS[QI].t)?moneyRules(h):/^ازدواج/.test(INTENTS[QI].t)?marryRules(h,0):/^شراکت/.test(INTENTS[QI].t)?marryRules(h,1):null;
+    if(TH&&TH.y===0&&TH.n===0&&TH.txt)TH.txt=TH.txt.replace(/:\s*\d+ قاعده[\s\S]*$/,": قاعدهٔ روشنی پیدا نشد");
     if(TH&&TH.dir)jdir=TH.dir;
     // جمع
     var order=["y","n","w","b"],mxv=Math.max(cnt.y,cnt.n,cnt.w,cnt.b),win=order.filter(function(k){return cnt[k]===mxv});
@@ -1421,7 +1422,7 @@ o+=(TH&&TH.nyn?'':'<p style="font-size:16px"><b>'+f+'</b></p>')+'<p style="font-
     var conf=jam?"قطعی (میزان جماعت)":agreeF===true?"محکم":agreeF===false?"با احتیاط":"متوسط";
     if(!jam&&dc.c==="n"&&conf==="محکم"&&(fk==="y"||fk==="b"))conf="با احتیاط (روز نحس)";
     var ease=(fk==="y"||fk==="b")?(SAD9[na1]?" · با آسانی":" · با دشواری"):"";
-    var SIL=(!(TH&&(TH.dir||(TH.alw&&!/روشن/.test(TH.fd||""))))&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0),NOD=!SIL&&!!(TH&&TH.alw&&(!TH.dir||TH.nyn)),HC=(SIL||NOD)?'var(--wait)':SC[fk],HT=SIL?'از جای دیگری نیت کن':((TH&&TH.dir&&Math.abs(TH.y-TH.n)===1&&(fk==='y'||fk==='n'))?'شاید '+SIMP[fk]:SIMP[fk]);
+    var SIL=(!(TH&&(TH.dir||(TH.alw&&!/روشن/.test(TH.fd||""))))&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0),NOD=!SIL&&!!(TH&&TH.alw&&(!TH.dir||TH.nyn)&&(TH.nyn||!/روشن/.test(TH.fd||""))),HC=(SIL||NOD)?'var(--wait)':SC[fk],HT=SIL?'از جای دیگری نیت کن':((TH&&TH.dir&&Math.abs(TH.y-TH.n)===1&&(fk==='y'||fk==='n'))?'شاید '+SIMP[fk]:SIMP[fk]);
     if(NOD)HT=TH.fdk+": "+TH.fd;
     var head='<div class="note" style="border:2px solid '+HC+'"><h3 style="margin:0;font-size:22px;color:'+HC+'">'+HT+'</h3><p style="margin:6px 0 0;font-size:13px">'+(SIL?'نیت تو مشکل دارد؛ در هشت حکم کتاب از این نیت سخنی نیامده.'+(TH&&TH.alw?'':' جواب قاضی (برای وارسی): '+SIMP[fk]):(NOD?esc(TH.txt):conf+ease+' — '+why))+'</p>'+(dc.l?'<p class="daychip c-'+dc.c+'">روز '+dc.nm+' · طالع '+esc(dc.f)+' ← '+dc.l+'</p>':'')+((!(TH&&TH.dir)&&(jt.tot.g+jt.tot.b+jt.tot.m+jt.tot.u)===0)?'<p class="silent-note" style="margin:8px 0 0;font-size:12.5px;line-height:1.9;border-top:1px dashed #8886;padding-top:6px"><b>نکته:</b> در هشت حکم کتاب از این نیت سخنی نیامده. در رمل همین سکوت خودش حکم است: نیت این پرسش درست نبوده. نیت خود را تغییر بده و از جای دیگری جویا شو. جواب قاضی را در جزئیات می‌بینی.</p>':'')+'</div>';
     SAY.a="نیت: "+INTENTS[QI].t+". جواب: "+SIMP[fk]+(dc.l?". روز "+dc.nm+": "+dc.l:"")+". "+conf+ease.replace(" · ","، ")+". "+why+".";
@@ -1440,7 +1441,7 @@ o+=(TH&&TH.nyn?'':'<p style="font-size:16px"><b>'+f+'</b></p>')+'<p style="font-
     var mixTop=jt.tot.m>0&&jt.tot.m>=jt.tot.g&&jt.tot.m>=jt.tot.b,strongNeg=fk==="n"&&(jam||agreeF===true)&&(dc.c==="n"||jt.tot.b>=3),isEasy=!!SAD9[na1];
     var ADV=strongNeg?["احتیاط دوچندان","ad"]:(fk==="y"&&jt.tot.g>=5&&dc.c==="s")?["شتاب کن","ab"]:(fk==="n"&&jt.tot.m>0)?["آرامش خود را حفظ کن","ar"]:mixTop?["خیلی آهسته و با احتیاط","as"]:fk==="n"?["با احتیاط عمل کن","ah"]:fk==="w"?["تعجیل مکن","at"]:!isEasy?["تعجیل مکن","at"]:(fk==="y"&&dc.c!=="n")?["شتاب کن","ab"]:["با احتیاط عمل کن","ah"];
     if(SIL)ADV=["نیت را عوض کن","ai"];
-    if(NOD)ADV=/روشن/.test(TH.fd||"")?["نیت را عوض کن","ai"]:["با احتیاط عمل کن","ah"];
+    if(NOD)ADV=["با احتیاط عمل کن","ah"];
     SAY.s=(REUSE?"این همان طاسِ پیشین است که از سوی دیگر خوانده شد؛ طاس یک بار می‌افتد و هر دو سوی پرسش را پاسخ می‌دهد. ":"")+OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. "+SLV[fk][(sd>>1)%3]+es+" "+cf+dl+" "+ADV[0]+".";
     var advNeg=!(fk==="y"&&(ADV[1]==="ab"||ADV[1]==="ah"));SAY.vk=fk;SAY.vt={y:"آری، می‌شود",n:"خیر، نمی‌شود",w:"می‌شود، اما دیر",b:"می‌شود، ولی نمی‌ماند"}[fk];
     SAY.seg=(REUSE?["r0"]:[]).concat(["o"+OPK+(sd%3+1),"i"+(QI+1<10?"0":"")+(QI+1),fk+((sd>>1)%3+1)],(fk==="y"||fk==="b")?[SAD9[na1]?"e1":"e2"]:[],jam?["c1"]:agreeF===true?["c2"]:[],dc.c?["d"+({s:1,m:2,n:3}[dc.c])]:[],[ADV[1]]);
@@ -1456,7 +1457,7 @@ o+=(TH&&TH.nyn?'':'<p style="font-size:16px"><b>'+f+'</b></p>')+'<p style="font-
     if(TH&&TH.fr&&!SIL){var sb9=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb9+" دربارهٔ ترس: "+TH.fr.replace(/^[^:]*: /,"")+". "+ADV[0]+".";SAY.seg=null}
     if(TH&&TH.fd&&!SIL){var sb10=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb10+" دربارهٔ "+TH.fdk+": "+TH.fd+". "+ADV[0]+".";SAY.seg=null}
     if(NOD){SAY.s=OP[sd%3]+" دربارهٔ "+nt+" پرسیدی. "+TH.fdk+": "+TH.fd+". "+ADV[0]+".";SAY.seg=null;SAY.vk=null}
-    var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL;
+    var TM=timeRule(h),TMs=/^(غایب|سفر دور)/.test(INTENTS[QI].t)&&!SIL&&fk==="y";
     if(TMs&&TM.t){var sb3=SAY.s.slice(0,SAY.s.length-ADV[0].length-1);SAY.s=sb3+" دربارهٔ زمان: "+TM.t+" (نشانهٔ کتاب، نه حکم قطعی). "+ADV[0]+".";SAY.seg=null}
     if(TH&&TH.lk0&&!SIL){var L0=TH.lk0,lm0=L0.lm;
       var tx=lm0?"شکل خانهٔ هفتم «"+L0.nm+"» است. "+lm0.txt+".":"شکل خانهٔ هفتم «"+L0.nm+"» است؛ در ص ۴۰۳ و ۴۰۴ توصیفی برای آن پیدا یا خوانده نشد.";
