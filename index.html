@@ -1417,6 +1417,14 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var sa=SAD9[na1]?"سعد ← با آسانی و اختیار":"نحس ← با دشواری و بی‌اختیار";
         (function(){var DY={1:"یکشنبه (خورشید)",10:"یکشنبه (خورشید)",2:"جمعه (زهره)",11:"جمعه (زهره)",3:"چهارشنبه (عطارد)",12:"چهارشنبه (عطارد)",4:"دوشنبه (ماه)",13:"دوشنبه (ماه)",5:"شنبه (زحل)",14:"شنبه (زحل)",6:"پنجشنبه (مشتری)",15:"پنجشنبه (مشتری)",7:"سه‌شنبه (مریخ)",16:"سه‌شنبه (مریخ)",8:"شنبه (فقط به ضرورت؛ برای این خانه روزی مقرر نیست)"},DN={1:"پنجشنبه",10:"پنجشنبه",2:"شنبه",11:"شنبه",3:"یکشنبه",12:"یکشنبه",4:"جمعه",13:"جمعه",5:"چهارشنبه",14:"چهارشنبه",6:"دوشنبه",15:"دوشنبه",7:"شنبه",16:"شنبه",8:"سه‌شنبه"},j=0;for(var q=2;q<=16;q++){if(h[q-1]===h[0]&&DY[q]){j=q;break}}
       if(j)o+='<p class="dyr" style="font-size:12px">روز رویداد: شکل خانهٔ ۱ نخست در خانهٔ '+j+' تکرار شده؛ آن خانه به روز '+DY[j]+' و شب '+DN[j]+' بسته است (ص ۴۶۲ و ۴۶۳)</p>'})();
+    (function(){if(!/^مال/.test(INTENTS[QI].t))return;
+      var B=xor(xor(h[0],h[9]),h[10]),GS={"نقد":["0001","0011","0101","0111"],"عروض (کالا)":["1000","1010","1100","1110"],"حیوان":["0000","0010","0100","0110"],"زمین":["1001","1011","1101","1111"]},gn="";
+      for(var k in GS)if(GS[k].indexOf(B)>=0)gn=k;
+      var bar=function(b){var t='<span style="display:inline-block;direction:ltr;line-height:1.1;text-align:center;vertical-align:middle;font-size:15px">';for(var i=0;i<4;i++)t+=(b[i]==="1"?"●":"▬")+"<br>";return t+"</span>"};
+      var pos=0;for(var i=0;i<12;i++)if(h[i]===B){pos=i+1;break}
+      var tx='<p class="dyr" style="font-size:12px"><b>مقدار و جنس (ص ۴۲۲ و ۴۲۳):</b> شکل طالع در خانهٔ ۱۰ و سپس در خانهٔ ۱۱ ضرب شد و این شکل آمد: '+bar(B)+' <b>'+esc(NAME[B]||"")+'</b>؛ از جنس <b>'+gn+'</b> است. ';
+      tx+=pos?'در خانهٔ '+pos+' نشسته؛ عدد خانه‌ها از ۱ تا '+pos+' (۵، ۱۰، ۱۵ و …) جمع می‌شود: <b>'+(5*pos*(pos+1)/2)+'</b>.':'در دوازده خانهٔ اول رمل نیامده؛ کتاب حکم را بر نشدن مطلب می‌گذارد، مگر آنکه شکل سعد باشد و با تلاش و دعا.';
+      tx+='<br><span class="sub">● یک نقطه، ▬ دو نقطه</span></p>';o+=tx})();
     var LTH={1:"نیک و روشن",10:"نیک و روشن",5:"روشن و نیک، ولی کمتر از خانهٔ ۱",11:"نور نیک دارد",2:"نور متوسط",4:"نور متوسط",7:"نور متوسط",8:"نور اندک",3:"نور اندک",9:"نور اندک",6:"کلی تاریک",12:"کلی تاریک"};if(LTH[QH]&&/^(دزدی|غایب|قدرت)/.test(INTENTS[QI].t))o+='<p style="font-size:12px">روشنی خانهٔ نیت (خانهٔ '+QH+'): '+LTH[QH]+' (ص ۵۱۰)</p>';
 o+=(TH&&TH.nyn?'':'<p style="font-size:16px"><b>'+f+'</b></p>')+'<p style="font-size:12px">سعد و نحسی نشان الامر ('+(NAME[na1]||"؟")+'): '+sa+' (ص ۵۲ و ۳۵۷). '+(jam?'میزان جماعت است؛ طبق کتاب این حکم قطعی است.':'')+'</p>';
     o+='</div>';
@@ -1471,7 +1479,7 @@ o+=(TH&&TH.nyn?'':'<p style="font-size:16px"><b>'+f+'</b></p>')+'<p style="font-
     SUSW=TH&&TH.sus?TH.sus:"دزد";
     var sage='<div class="sage" id="sageBox"><div class="face" id="sageFace" style="background-image:url(sage_face.jpg)"></div><div class="bub"><span class="name">مرد ماهی</span>'+SAY.s.slice(0,SAY.s.length-ADV[0].length-1)+'<b class="adv '+(advNeg?'neg':'pos')+'">'+ADV[0]+'.</b><br><button class="btn" id="saySage" type="button" style="margin-top:6px">🔊 بشنو</button></div></div>';
     var asxB=(TH&&TH.mr==="ازدواج")?'<div class="note" style="margin:8px 0"><b>پرسنده (سؤال‌کننده): </b>'+(ASX==="m"?"مرد":ASX==="f"?"زن":"")+'</div>':"";
-    if(fk!=="y")o=o.replace(/<p class="dyr"[^>]*>[\s\S]*?<\/p>/,"");
+    if(fk!=="y")o=o.replace(/<p class="dyr"[^>]*>[\s\S]*?<\/p>/g,"");
     return sage+asxB+head+(TH&&(TH.sx||TH.sus)?'<div class="note" id="thiefBox" style="margin:10px 0"><button type="button" class="btn" onclick="window.thiefStart()">پیدا کردن '+(TH.sus||'دزد')+' در میان مظنونان (ص ۴۰۳)</button></div>':'')+'<details><summary>جزئیات از کتاب ('+(TH?((TH.nm||'فصل دزدی')+'، '):'')+'هشت حکم و قاضی)</summary>'+o+(AW?'<h3 style="margin-top:12px">چرا غایب باز مانده (ص ۴۱۱)</h3><p style="font-size:12px">شکل خانهٔ ۷ ('+esc(NAME[h[6]]||"-")+') نخست در خانهٔ '+AW.rp+' تکرار شده؛ بنا بر کتاب: به سبب '+esc(AW.w)+' باز مانده است.</p>':'')+(fk==="y"&&TM.t?'<h3 style="margin-top:12px">زمان (ص ۴۱۵)</h3><p style="font-size:12px">'+esc(TM.txt)+'. این قاعده در کتاب با خوانش نه‌چندان روشن است؛ نشانه است، نه حکم.</p>':'')+ALGH+'</details>'}
   var SFX=(function(){var ctx=null,mg=null;
     function on(){try{return localStorage.getItem("bgmOff")!=="1"}catch(e){return true}}
