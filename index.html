@@ -1139,7 +1139,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     for(var i=2;i<=12;i++){if(h[i-1]===h[0]){found.push(i);R.push({t:"شکل خانهٔ ۱ ("+(NAME[h[0]]||"-")+") در خانهٔ "+i+" تکرار شده",v:"i",note:"بختت "+SRC[i],pg:"ص ۴۹۳"})}}
     if(!found.length)R.push({t:"شکل خانهٔ ۱ ("+(NAME[h[0]]||"-")+") در خانه‌های ۲ تا ۱۲ تکرار نشده",v:"u",note:"کتاب برای این حالت راهی نمی‌گوید",pg:"ص ۴۹۳"});
     var dir=found.length?"y":null;if(dir)y=1;
-    return {rows:R,y:y,n:n,dir:dir,alw:1,nyn:1,nm:"فصل بخت",hd:"فصل بخت کتاب (ص ۴۹۳)",fd:found.length?SRC[found[0]]:"روشن نیست",fdk:"راه بخت",txt:found.length?"بخت از "+found.map(function(q){return "خانهٔ "+q}).join(" و ")+" می‌آید":"از این راه راهی روشن نیست"};
+    return {rows:R,y:y,n:n,dir:dir,alw:1,nyn:1,nm:"فصل بخت",hd:"فصل بخت کتاب (ص ۴۹۳)",fd:found.length?SRC[found[0]]:"راهی پیدا نشد؛ شکل خانهٔ ۱ در خانه‌های ۲ تا ۱۲ تکرار نشده",fdk:"راه بخت",txt:found.length?"بخت از "+found.map(function(q){return "خانهٔ "+q}).join(" و ")+" می‌آید":"از این راه راهی روشن نیست"};
   }
   function grainRules(h){
     var c=[1,5,6,7,9,10].filter(function(i){return !!SAD9[h[i-1]]}).length,R=[];
