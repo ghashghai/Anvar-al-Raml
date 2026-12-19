@@ -1093,7 +1093,7 @@ window.addEventListener("error",function(){setTimeout(function(){try{document.ge
     var ty={x:"آتشی: سحر را بر آتش و آهن کرده‌اند",m:"بادی: سحر را بر نوشته و طلسم کرده‌اند",s:"آبی: سحر را در آب پنهان کرده‌اند",d:"خاکی: سحر را زیر خاک پنهان کرده‌اند (سحر سخت است)"};
     add("اگر سحر شده باشد، با چه ساخته‌اند؟ (عنصر خانهٔ ۶: "+KN[k]+")","i",ty[k],"ص ۴۸۶");
     var dir=y>n?"y":n>y?"n":null;
-    return {rows:R,y:y,n:n,dir:dir,alw:1,nyn:1,nm:"فصل سحر",hd:"فصل سحر کتاب (خانهٔ ۶)",fd:rep6?"نشانهٔ سحر هست":"نشانهٔ روشنی نیست",fdk:"سحر",txt:"از فصل سحر کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
+    return {rows:R,y:y,n:n,dir:dir,alw:1,nyn:1,nm:"فصل سحر",hd:"فصل سحر کتاب (خانهٔ ۶)",fd:rep6?"نشانهٔ سحر هست":"نشانهٔ سحر نیست؛ شرط کتاب (تکرار شکل خانهٔ ۱ در خانهٔ ۶) نیامده",fdk:"سحر",txt:"از فصل سحر کتاب: "+y+" قاعده به سود و "+n+" به زیان"};
   }
   function amRules(h){
     var S=function(i){return !!SAD9[h[i-1]]},K=function(i){return KIND[h[i-1]]},NM=function(i){return NAME[h[i-1]]||"-"};
